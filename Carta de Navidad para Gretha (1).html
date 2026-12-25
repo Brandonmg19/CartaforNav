@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para vos, mi amor, Gretha ❤️ — Feliz Navidad</title>
+
+    <!-- Google Fonts for romantic serif typography and clean monospace creative-code accents -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /* Custom design tokens blending deep obsidian night, antique gold, ember orange & burgundy */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#f1c453',
+                        'gold-light': '#ffe48f',
+                        ember: '#ff6b4a',
+                        magenta: '#e82e82',
+                        burgundy: '#6e1423',
+                        ivory: '#fcf8f2'
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        display: ['"Playfair Display"', 'serif'],
+                        serif: ['"Lora"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Base dark void background matching both luminous particle videos */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 35%, #160910 0%, #060408 58%, #000000 100%);
+            color: #fcf8f2;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-family: 'Lora', serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Subtle custom scrollbar with warm antique gold tint */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(241, 196, 83, 0.45), rgba(255, 107, 74, 0.45));
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(255, 228, 143, 0.7), rgba(255, 107, 74, 0.7));
+        }
+
+        /* Full-viewport background canvas for 3D particle Christmas tree, twin sparks, flower bloom & word-snow */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Opening wax-seal envelope overlay */
+        #coverScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: radial-gradient(circle at 50% 45%, rgba(16, 7, 13, 0.42) 0%, rgba(4, 3, 6, 0.72) 70%, rgba(0, 0, 0, 0.88) 100%);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            transition: opacity 0.95s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s ease;
+        }
+        #coverScreen.opened {
+            opacity: 0;
+            transform: scale(1.06);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Cover card subtle translucent gold border */
+        .cover-panel {
+            background: rgba(8, 5, 10, 0.46);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(241, 196, 83, 0.32);
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.65),
+                inset 0 0 32px rgba(241, 196, 83, 0.06),
+                0 0 50px rgba(255, 107, 74, 0.08);
+        }
+
+        /* Glowing crimson & gold wax seal button */
+        .wax-seal-btn {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 32% 28%, #ff6b4a 0%, #a4162c 42%, #590d1b 82%, #3a0610 100%);
+            border: 2px solid rgba(255, 228, 143, 0.68);
+            box-shadow:
+                0 0 0 6px rgba(241, 196, 83, 0.14),
+                0 0 32px rgba(255, 107, 74, 0.45),
+                0 12px 30px rgba(0, 0, 0, 0.72),
+                inset 0 4px 10px rgba(255, 228, 143, 0.35),
+                inset 0 -8px 14px rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            cursor: pointer;
+            animation: sealPulse 2.8s ease-in-out infinite;
+        }
+        .wax-seal-btn::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: 9999px;
+            border: 1px dashed rgba(255, 228, 143, 0.55);
+            pointer-events: none;
+        }
+        .wax-seal-btn:hover {
+            transform: scale(1.08);
+            box-shadow:
+                0 0 0 10px rgba(241, 196, 83, 0.22),
+                0 0 48px rgba(255, 180, 74, 0.7),
+                0 16px 36px rgba(0, 0, 0, 0.8),
+                inset 0 4px 12px rgba(255, 228, 143, 0.48);
+        }
+        .wax-seal-btn:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes sealPulse {
+            0%, 100% {
+                box-shadow:
+                    0 0 0 6px rgba(241, 196, 83, 0.14),
+                    0 0 28px rgba(255, 107, 74, 0.42),
+                    0 12px 30px rgba(0, 0, 0, 0.72),
+                    inset 0 4px 10px rgba(255, 228, 143, 0.35),
+                    inset 0 -8px 14px rgba(0, 0, 0, 0.55);
+            }
+            50% {
+                box-shadow:
+                    0 0 0 12px rgba(241, 196, 83, 0.06),
+                    0 0 46px rgba(241, 196, 83, 0.55),
+                    0 14px 34px rgba(0, 0, 0, 0.75),
+                    inset 0 4px 12px rgba(255, 228, 143, 0.45),
+                    inset 0 -8px 14px rgba(0, 0, 0, 0.55);
+            }
+        }
+
+        /* Letter wrapper transition once opened */
+        #letterWrapper {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #letterWrapper.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Translucent dark veil so the glowing 3D Christmas tree shines clearly behind the words */
+        .parchment-card {
+            background: rgba(5, 4, 8, 0.36);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.52),
+                0 0 0 1px rgba(241, 196, 83, 0.28),
+                0 0 45px rgba(241, 196, 83, 0.06);
+        }
+        @media (min-width: 1024px) {
+            .parchment-card {
+                background: rgba(7, 5, 10, 0.58);
+                backdrop-filter: blur(7px);
+                -webkit-backdrop-filter: blur(7px);
+                box-shadow:
+                    0 25px 75px rgba(0, 0, 0, 0.74),
+                    0 0 0 1px rgba(241, 196, 83, 0.32),
+                    0 0 50px rgba(241, 196, 83, 0.08);
+            }
+        }
+
+        /* Delicate double gold frame inside the letter card */
+        .inner-gold-frame {
+            border: 1px solid rgba(241, 196, 83, 0.26);
+            position: relative;
+        }
+        .inner-gold-frame::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(255, 107, 74, 0.16);
+            pointer-events: none;
+            border-radius: 0.75rem;
+        }
+
+        /* Responsive corner flourish SVG ornaments */
+        .corner-ornament {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            pointer-events: none;
+            opacity: 0.76;
+        }
+        @media (min-width: 640px) {
+            .corner-ornament {
+                width: 66px;
+                height: 66px;
+            }
+        }
+
+        /* Luminous divider line */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(241, 196, 83, 0.65) 50%, transparent 100%);
+        }
+
+        /* Floating top control pills */
+        #musicToggle,
+        #treeModeBtn {
+            background: rgba(8, 6, 12, 0.74);
+            border-color: rgba(241, 196, 83, 0.42);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), 0 0 18px rgba(241, 196, 83, 0.12);
+        }
+
+        /* Progressive luminous reveal for letter paragraphs with crisp readability over the glowing tree */
+        .letter-paragraph {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.8s ease;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.98), 0 0 26px rgba(0, 0, 0, 0.88);
+        }
+        .letter-paragraph.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Decorative serif drop cap for the very first letter */
+        .drop-cap::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.9rem;
+            font-weight: 700;
+            float: left;
+            line-height: 0.85;
+            padding-right: 0.5rem;
+            padding-top: 0.25rem;
+            color: #ffe48f;
+            text-shadow: 0 0 18px rgba(241, 196, 83, 0.55);
+        }
+
+        /* Interactive "Me encantas" button with golden shimmer sweep */
+        .love-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #8b1530 0%, #c42847 45%, #e36414 100%);
+            border: 1px solid rgba(255, 228, 143, 0.65);
+            box-shadow: 0 10px 28px rgba(227, 100, 20, 0.32), 0 0 24px rgba(241, 196, 83, 0.2);
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        }
+        .love-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 80%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.75s ease;
+        }
+        .love-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 14px 36px rgba(255, 107, 74, 0.45), 0 0 34px rgba(255, 228, 143, 0.38);
+        }
+        .love-btn:hover::after {
+            left: 140%;
+        }
+        .love-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Hidden love message note revealed on button tap */
+        #finalLoveNote {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(10px);
+            transition: max-height 0.8s ease, opacity 0.8s ease, transform 0.8s ease, margin-top 0.6s ease;
+        }
+        #finalLoveNote.revealed {
+            max-height: 220px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 1.5rem;
+        }
+
+        /* Floating golden hearts animation */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            user-select: none;
+            animation: floatUpHeart 2.4s ease-out forwards;
+            filter: drop-shadow(0 0 8px rgba(255, 215, 102, 0.75));
+        }
+        @keyframes floatUpHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.6) rotate(0deg);
+            }
+            16% {
+                opacity: 1;
+                transform: translateY(-30px) scale(1.15) rotate(-8deg);
+            }
+            65% {
+                opacity: 0.9;
+                transform: translateY(-165px) scale(1.05) rotate(10deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-280px) scale(0.85) rotate(-6deg);
+            }
+        }
+
+        /* Music equalizer pulse when active */
+        .eq-bar {
+            display: inline-block;
+            width: 2.5px;
+            height: 10px;
+            border-radius: 2px;
+            background: #ffe48f;
+            transform-origin: bottom;
+            transition: transform 0.2s ease;
+        }
+        .music-playing .eq-bar-1 { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+        .music-playing .eq-bar-2 { animation: eqBounce 0.9s ease-in-out 0.15s infinite alternate; }
+        .music-playing .eq-bar-3 { animation: eqBounce 0.6s ease-in-out 0.3s infinite alternate; }
+        @keyframes eqBounce {
+            0% { transform: scaleY(0.35); }
+            100% { transform: scaleY(1.2); }
+        }
+
+        /* Subtle scrolling creative-code footer strip inspired by kinet.wave */
+        #codePanel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 76px;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 48%, rgba(0, 0, 0, 0) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            opacity: 0;
+            transition: opacity 1.1s ease 0.3s;
+        }
+        @media (min-width: 640px) {
+            #codePanel {
+                height: 98px;
+            }
+        }
+        #codePanel.visible {
+            opacity: 1;
+        }
+
+        .code-scroll-inner {
+            animation: codeScrollUp 26s linear infinite;
+            will-change: transform;
+        }
+        @keyframes codeScrollUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* Floating caption beside/below the 3D tree on desktop screens */
+        #treeStageHud {
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+        }
+        #treeStageHud.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cute Snoopy & Woodstock ornament gentle animations */
+        .snoopy-sway-left {
+            transform-origin: 50% 0%;
+            animation: ornamentSwayA 4.4s ease-in-out infinite;
+        }
+        .snoopy-sway-right {
+            transform-origin: 50% 0%;
+            animation: ornamentSwayB 5.1s ease-in-out infinite;
+        }
+        @keyframes ornamentSwayA {
+            0%, 100% { transform: rotate(-3.5deg); }
+            50% { transform: rotate(3.5deg); }
+        }
+        @keyframes ornamentSwayB {
+            0%, 100% { transform: rotate(3deg); }
+            50% { transform: rotate(-4deg); }
+        }
+
+        .snoopy-doghouse-glow {
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(241, 196, 83, 0.24));
+            animation: snoopyFloat 4.8s ease-in-out infinite;
+        }
+        /* Crisp Peanuts comic-strip ink contour helper */
+        .peanuts-ink {
+            stroke: #151217;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        @keyframes snoopyFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0px); }
+            50% { transform: translateX(-50%) translateY(-3px); }
+        }
+
+        .snoopy-heart-float {
+            animation: miniHeartBob 2.6s ease-in-out infinite;
+            transform-origin: center;
+        }
+        @keyframes miniHeartBob {
+            0%, 100% { transform: translateY(0px) scale(0.95); opacity: 0.75; }
+            50% { transform: translateY(-4px) scale(1.1); opacity: 1; }
+        }
+
+        .fairy-bulb-a { animation: bulbTwinkle 1.6s ease-in-out infinite; }
+        .fairy-bulb-b { animation: bulbTwinkle 1.6s ease-in-out 0.55s infinite; }
+        .fairy-bulb-c { animation: bulbTwinkle 1.6s ease-in-out 1.1s infinite; }
+        @keyframes bulbTwinkle {
+            0%, 100% { opacity: 1; filter: brightness(1.3); }
+            50% { opacity: 0.45; filter: brightness(0.75); }
+        }
+
+        /* Elegant framed Snoopy artwork cards & hover lift */
+        .snoopy-artwork-frame {
+            border: 2px solid rgba(241, 196, 83, 0.72);
+            box-shadow:
+                0 16px 38px rgba(0, 0, 0, 0.78),
+                0 0 24px rgba(241, 196, 83, 0.24),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+        }
+        .snoopy-keepsake-card {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+        .snoopy-keepsake-card:hover {
+            transform: translateY(-4px) rotate(0deg) scale(1.02) !important;
+            box-shadow:
+                0 22px 46px rgba(0, 0, 0, 0.85),
+                0 0 30px rgba(255, 228, 143, 0.36);
+        }
+        .star-twinkle-pulse {
+            transform-origin: 90px 29px;
+            animation: starShimmer 2.4s ease-in-out infinite;
+        }
+        @keyframes starShimmer {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255, 240, 28, 0.8)); }
+            50% { transform: scale(1.09); filter: drop-shadow(0 0 10px rgba(255, 248, 150, 1)); }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-gold/30 selection:text-gold-light">
+
+    <!-- Reusable SVG Artwork Symbols mirroring the 3 uploaded Snoopy Christmas images -->
+    <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- 1. 1001088224.jpg: Snoopy smiling with Santa hat in front of NYC skyline & Christmas tree -->
+            <symbol id="art-snoopy-nyc" viewBox="0 0 300 300">
+                <!-- Deep midnight navy winter sky -->
+                <rect x="0" y="0" width="300" height="300" fill="#123d66"/>
+
+                <!-- Distant background skyscrapers -->
+                <rect x="0" y="46" width="34" height="230" fill="#0d2d4d"/>
+                <rect x="140" y="30" width="46" height="246" fill="#0e3254"/>
+                <rect x="126" y="72" width="26" height="204" fill="#10385e"/>
+                <rect x="242" y="40" width="58" height="236" fill="#0d2d4d"/>
+
+                <!-- Empire State Building silhouette (left) -->
+                <rect x="59.5" y="0" width="3" height="22" fill="#5e93b5"/>
+                <path d="M56 22 L66 22 L66 32 L56 32 Z" fill="#2a6289"/>
+                <rect x="52" y="32" width="18" height="14" fill="#2a6289"/>
+                <rect x="47" y="46" width="28" height="26" fill="#265a7e"/>
+                <rect x="42" y="72" width="38" height="204" fill="#225275"/>
+                <!-- Vertical Art Deco highlight stripes on Empire State -->
+                <g fill="#5b90b2" opacity="0.72">
+                    <rect x="49" y="74" width="2.4" height="190"/>
+                    <rect x="56" y="49" width="2.4" height="215"/>
+                    <rect x="63.5" y="49" width="2.4" height="215"/>
+                    <rect x="70.5" y="74" width="2.4" height="190"/>
+                </g>
+
+                <!-- Chrysler Building spire & sunburst terraced arches -->
+                <rect x="107" y="0" width="2" height="22" fill="#6ca0c1"/>
+                <path d="M108 18 C117 24, 120 34, 121 44 L95 44 C96 34, 99 24, 108 18 Z" fill="#1e4e73"/>
+                <path d="M108 26 C119 32, 124 44, 125 56 L91 56 C92 44, 97 32, 108 26 Z" fill="#1b486b"/>
+                <rect x="90" y="56" width="36" height="220" fill="#174162"/>
+                <!-- Iconic Chrysler triangular crown windows -->
+                <g fill="#8ab6cf" opacity="0.82">
+                    <polygon points="108,24 105.5,29 110.5,29"/>
+                    <polygon points="108,33 105,38 111,38"/>
+                    <polygon points="101,35 99,39 103.5,39"/>
+                    <polygon points="115,35 112.5,39 117,39"/>
+                    <polygon points="108,43 104.5,48.5 111.5,48.5"/>
+                    <polygon points="99,45 96.5,50 102,50"/>
+                    <polygon points="117,45 114,50 119.5,50"/>
+                </g>
+                <g fill="#f6d575" opacity="0.85">
+                    <rect x="101" y="64" width="3" height="3"/><rect x="106.5" y="64" width="3" height="3"/><rect x="112" y="64" width="3" height="3"/>
+                    <rect x="101" y="72" width="3" height="3"/><rect x="106.5" y="72" width="3" height="3"/><rect x="112" y="72" width="3" height="3"/>
+                </g>
+
+                <!-- Lower foreground dark navy city blocks -->
+                <rect x="0" y="136" width="38" height="140" fill="#0b2842"/>
+                <rect x="28" y="168" width="58" height="108" fill="#0e3050"/>
+                <rect x="112" y="180" width="56" height="96" fill="#0b2842"/>
+                <rect x="150" y="114" width="36" height="162" fill="#0c2c4a"/>
+
+                <!-- Warm glowing yellow city windows -->
+                <g fill="#f6d575" opacity="0.9">
+                    <rect x="8" y="88" width="3" height="3.5"/><rect x="16" y="88" width="3" height="3.5"/>
+                    <rect x="8" y="99" width="3" height="3.5"/><rect x="24" y="106" width="3" height="3.5"/>
+                    <rect x="10" y="148" width="3" height="3.5"/><rect x="18" y="148" width="3" height="3.5"/><rect x="26" y="148" width="3" height="3.5"/>
+                    <rect x="10" y="159" width="3" height="3.5"/><rect x="26" y="159" width="3" height="3.5"/>
+                    <rect x="18" y="172" width="3" height="3.5"/><rect x="10" y="184" width="3" height="3.5"/>
+                    <rect x="34" y="184" width="3" height="3.5"/><rect x="42" y="184" width="3" height="3.5"/>
+                    <rect x="34" y="196" width="3" height="3.5"/><rect x="50" y="196" width="3" height="3.5"/>
+                    <rect x="28" y="218" width="3.5" height="3.5"/><rect x="36" y="218" width="3.5" height="3.5"/><rect x="44" y="218" width="3.5" height="3.5"/>
+                    <rect x="36" y="232" width="3.5" height="3.5"/><rect x="52" y="232" width="3.5" height="3.5"/><rect x="60" y="232" width="3.5" height="3.5"/>
+                    <rect x="18" y="246" width="3.5" height="3.5"/><rect x="26" y="246" width="3.5" height="3.5"/><rect x="44" y="246" width="3.5" height="3.5"/>
+                    <rect x="86" y="68" width="2.8" height="3"/><rect x="92" y="76" width="2.8" height="3"/>
+                    <rect x="148" y="54" width="3" height="3"/><rect x="156" y="54" width="3" height="3"/>
+                    <rect x="148" y="66" width="3" height="3"/><rect x="164" y="66" width="3" height="3"/>
+                    <rect x="156" y="84" width="3" height="3"/><rect x="164" y="96" width="3" height="3"/>
+                    <rect x="134" y="102" width="2.8" height="3"/><rect x="140" y="102" width="2.8" height="3"/>
+                    <rect x="88" y="140" width="3" height="3"/><rect x="128" y="138" width="3" height="3"/>
+                </g>
+
+                <!-- Falling white snow dots in sky -->
+                <g fill="#f7f4eb">
+                    <circle cx="24" cy="34" r="1.9"/><circle cx="78" cy="14" r="1.6"/>
+                    <circle cx="154" cy="16" r="2.2"/><circle cx="128" cy="54" r="1.5"/>
+                    <circle cx="8" cy="122" r="2.1"/><circle cx="48" cy="108" r="1.5"/>
+                    <circle cx="74" cy="212" r="2.0"/><circle cx="38" cy="248" r="1.8"/>
+                    <circle cx="14" cy="232" r="2.0"/><circle cx="96" cy="240" r="1.6"/>
+                    <circle cx="294" cy="144" r="2.1"/><circle cx="282" cy="204" r="1.8"/>
+                    <circle cx="256" cy="20" r="1.7"/><circle cx="182" cy="24" r="1.4"/>
+                    <circle cx="144" cy="222" r="1.6"/>
+                </g>
+
+                <!-- Classic green Christmas tree (right side) -->
+                <g stroke="#141414" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Wooden trunk -->
+                    <rect x="208" y="242" width="21" height="34" fill="#5d4d31" stroke-width="2.6"/>
+                    <path d="M214 246 L214 268 M222 248 L222 269" stroke="#2c2416" stroke-width="1.8"/>
+                    <!-- Layered pine tree silhouette -->
+                    <path d="M206 -2 C202 22, 189 44, 178 58 C186 58, 193 56, 198 54 C185 78, 171 96, 158 108 C170 112, 179 112, 186 110 C172 132, 158 152, 146 164 C162 174, 166 196, 162 214 C156 226, 150 242, 146 254 C178 260, 214 260, 246 256 C272 254, 294 248, 306 244 L298 206 C294 198, 286 194, 280 188 C288 182, 296 176, 304 166 C288 152, 274 134, 262 114 C274 114, 286 112, 294 106 C276 92, 258 72, 246 48 C256 46, 266 42, 274 36 C254 22, 238 8, 228 -2 Z" fill="#1e6848" stroke-width="3.2"/>
+                    <!-- Inner curved pine branch accents -->
+                    <path d="M188 78 Q210 88 232 76 M226 112 Q248 124 270 112 M182 146 Q208 160 236 144 M218 184 Q246 196 276 184 M174 222 Q212 234 252 222" fill="none" stroke="#113c2a" stroke-width="2.4"/>
+                    <path d="M242 62 C236 72, 240 80, 248 84 M254 146 C248 154, 252 162, 260 166 M202 204 C196 212, 200 220, 208 224" fill="none" stroke="#113c2a" stroke-width="2.1"/>
+
+                    <!-- Red glossy baubles on tree -->
+                    <g fill="#c22e25" stroke-width="2.2">
+                        <circle cx="209" cy="52" r="5.8"/>
+                        <circle cx="241" cy="73" r="6.4"/>
+                        <circle cx="235" cy="134" r="5.6"/>
+                        <circle cx="268" cy="152" r="6.2"/>
+                        <circle cx="277" cy="164" r="5.4"/>
+                        <circle cx="220" cy="198" r="5.8"/>
+                        <circle cx="188" cy="224" r="4.6"/>
+                        <circle cx="271" cy="222" r="6.0"/>
+                        <circle cx="255" cy="240" r="5.6"/>
+                    </g>
+                    <!-- Tiny golden bauble caps -->
+                    <g fill="#f1c453" stroke="none">
+                        <rect x="207.2" y="44.8" width="3.6" height="2.4" rx="0.6"/>
+                        <rect x="239.2" y="65.2" width="3.6" height="2.4" rx="0.6"/>
+                        <rect x="233.2" y="127" width="3.6" height="2.4" rx="0.6"/>
+                        <rect x="266.2" y="144.4" width="3.6" height="2.4" rx="0.6"/>
+                        <rect x="218.2" y="190.8" width="3.6" height="2.4" rx="0.6"/>
+                        <rect x="269.2" y="214.6" width="3.6" height="2.4" rx="0.6"/>
+                    </g>
+                </g>
+
+                <!-- Gently curving white snowy foreground hills -->
+                <path d="M-2 271 Q46 258 106 276 Q178 260 250 264 Q278 266 302 274 L302 302 L-2 302 Z" fill="#f4efe2" stroke="#141414" stroke-width="2.8"/>
+                <path d="M168 274 Q236 266 302 288 L302 302 L148 302 Z" fill="#cdd9e2"/>
+                <path d="M48 294 Q102 276 160 282" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round"/>
+
+                <!-- Snoopy standing facing LEFT with happy closed eyes & Santa hat -->
+                <g stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Little curved beagle tail (right hip) -->
+                    <path d="M161 271 C174 272, 188 277, 193 283 C186 289, 172 288, 159 283 Z" fill="#f5efe0" stroke-width="3.2"/>
+
+                    <!-- Upright rounded body & standing legs -->
+                    <path d="M126 218 C110 228, 98 244, 98 262 C98 276, 108 286, 120 290 L118 299 L84 299 C84 294, 92 292, 108 292 L134 292 L134 299 L154 299 C160 288, 165 274, 162 254 C159 236, 152 224, 145 218 Z" fill="#f5efe0" stroke-width="3.4"/>
+                    <!-- Legs parting detail & rounded left paw outline on snow -->
+                    <path d="M135 289 L134 298 M86 298 C98 291, 114 291, 120 296" fill="none" stroke-width="2.8"/>
+
+                    <!-- Two adorable clasped hands resting gently on tummy -->
+                    <path d="M126 244 C114 236, 100 238, 97 248 C94 258, 103 266, 116 264 C122 263, 126 258, 128 252" fill="#f5efe0" stroke-width="3.1"/>
+                    <path d="M107 246 L108 251 M103 252 L106 256" fill="none" stroke-width="2.2"/>
+                    <path d="M142 246 C134 242, 120 245, 116 255 C113 266, 123 274, 137 271 C146 269, 152 261, 150 252" fill="#f5efe0" stroke-width="3.1"/>
+                    <path d="M123 257 L125 262 M127 262 L130 266" fill="none" stroke-width="2.2"/>
+
+                    <!-- Iconic red collar -->
+                    <path d="M122 208 Q138 214 156 207 L157 219 Q138 224 121 217 Z" fill="#c12e25" stroke-width="3.2"/>
+
+                    <!-- Classic Snoopy bulbous profile head facing left -->
+                    <path d="M122 208 C100 206, 76 198, 63 176 C52 156, 56 126, 76 112 C90 102, 104 98, 118 94 C132 82, 158 78, 180 86 C204 95, 224 114, 225 142 C226 168, 212 186, 194 194 C178 202, 166 206, 156 208 Z" fill="#f5efe0" stroke-width="3.6"/>
+
+                    <!-- Solid black glossy oval nose -->
+                    <ellipse cx="86" cy="136" rx="14.5" ry="9.8" transform="rotate(-4 86 136)" fill="#141414" stroke="none"/>
+
+                    <!-- Happy smiling closed arc eyes (⌒ ⌒) -->
+                    <path d="M107 110 Q114 102 121 110" fill="none" stroke-width="3.2"/>
+                    <path d="M132 111 Q139 103 146 111" fill="none" stroke-width="3.2"/>
+
+                    <!-- Big joyful upward smile curve -->
+                    <path d="M109 183 C134 188, 153 178, 157 162" fill="none" stroke-width="3.0"/>
+                    <path d="M153 160 Q158 162 160 166" fill="none" stroke-width="2.6"/>
+
+                    <!-- Floppy solid black pear-shaped ear -->
+                    <path d="M200 112 C188 118, 182 146, 186 168 C190 184, 206 184, 214 166 C220 150, 218 122, 200 112 Z" fill="#141414" stroke="none"/>
+
+                    <!-- Red Santa hat hood curving smoothly right behind ear -->
+                    <path d="M110 86 C132 52, 184 52, 212 72 C232 86, 240 128, 237 170 L218 172 C214 148, 210 126, 206 110 C180 94, 146 92, 110 92 Z" fill="#be2e25" stroke-width="3.5"/>
+
+                    <!-- Fluffy white Santa hat fur brim -->
+                    <path d="M104 91 C124 72, 168 72, 198 86 C216 94, 224 108, 223 116 C214 116, 206 114, 198 112 C178 96, 136 96, 106 101 C100 102, 100 94, 104 91 Z" fill="#f5efe0" stroke-width="3.5"/>
+
+                    <!-- Round fluffy white pom-pom at tip of Santa hat -->
+                    <circle cx="238" cy="182" r="19" fill="#f5efe0" stroke-width="3.5"/>
+                </g>
+            </symbol>
+
+            <!-- 2. 1001088225.jpg: Snoopy sleeping on red doghouse with Woodstock & colorful lights -->
+            <symbol id="art-snoopy-doghouse" viewBox="0 0 300 300">
+                <!-- Bright winter sky blue background -->
+                <rect x="0" y="0" width="300" height="300" fill="#236ec2"/>
+
+                <!-- Falling snow dots across blue sky -->
+                <g fill="#ffffff">
+                    <circle cx="16" cy="24" r="2.8"/><circle cx="46" cy="16" r="2.3"/>
+                    <circle cx="118" cy="18" r="2.5"/><circle cx="176" cy="20" r="2.2"/>
+                    <circle cx="238" cy="12" r="2.6"/><circle cx="272" cy="28" r="2.5"/>
+                    <circle cx="26" cy="54" r="2.2"/><circle cx="58" cy="48" r="2.8"/>
+                    <circle cx="138" cy="36" r="2.0"/><circle cx="222" cy="48" r="2.8"/>
+                    <circle cx="262" cy="60" r="2.4"/><circle cx="288" cy="44" r="2.1"/>
+                    <circle cx="14" cy="84" r="2.4"/><circle cx="44" cy="96" r="2.6"/>
+                    <circle cx="238" cy="88" r="2.3"/><circle cx="276" cy="94" r="2.6"/>
+                    <circle cx="22" cy="122" r="2.8"/><circle cx="266" cy="122" r="2.3"/>
+                    <circle cx="288" cy="144" r="2.7"/><circle cx="16" cy="166" r="2.4"/>
+                    <circle cx="24" cy="198" r="2.6"/><circle cx="274" cy="188" r="2.5"/>
+                    <circle cx="16" cy="232" r="2.4"/><circle cx="282" cy="222" r="2.2"/>
+                    <circle cx="52" cy="212" r="1.9"/><circle cx="250" cy="242" r="2.3"/>
+                </g>
+
+                <!-- Glowing yellow 5-point star floating directly above Snoopy's nose -->
+                <g class="star-twinkle-pulse">
+                    <path d="M90 12 L94.8 23 L106.5 23.6 L97.6 31.2 L100.4 42.5 L90 36.2 L79.6 42.5 L82.4 31.2 L73.5 23.6 L85.2 23 Z" fill="#ffef1a" stroke="#141414" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M72 14 L77 18 M108 14 L103 18 M68 30 L74 30 M112 30 L106 30 M82 46 L85 41 M98 46 L95 41" stroke="#fff066" stroke-width="2.1" stroke-linecap="round"/>
+                </g>
+
+                <!-- Iconic bright red wooden doghouse -->
+                <g stroke="#141414" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Rectangular lower base wall -->
+                    <rect x="70" y="226" width="160" height="62" fill="#eb1f27"/>
+                    <line x1="70" y1="248" x2="230" y2="248" stroke-width="2.0" stroke-opacity="0.72"/>
+                    <line x1="70" y1="268" x2="230" y2="268" stroke-width="2.0" stroke-opacity="0.72"/>
+                    <!-- Crisp under-eave shadow -->
+                    <rect x="70" y="226" width="160" height="6" fill="#9c1017" stroke="none"/>
+
+                    <!-- Wide sloped trapezoidal roof -->
+                    <path d="M64 126 L236 126 L258 228 L42 228 Z" fill="#ec2028"/>
+                    <line x1="58" y1="158" x2="242" y2="158" stroke-width="1.6" stroke-opacity="0.35"/>
+                    <line x1="51" y1="192" x2="249" y2="192" stroke-width="1.6" stroke-opacity="0.35"/>
+                </g>
+
+                <!-- White snow speckles gently resting on doghouse -->
+                <g fill="#ffffff" opacity="0.9">
+                    <circle cx="122" cy="186" r="1.7"/><circle cx="152" cy="216" r="1.9"/>
+                    <circle cx="204" cy="158" r="1.6"/><circle cx="182" cy="238" r="1.8"/>
+                    <circle cx="106" cy="252" r="1.6"/><circle cx="144" cy="264" r="1.7"/>
+                    <circle cx="212" cy="262" r="1.6"/>
+                </g>
+
+                <!-- Snoopy lying flat sleeping on his back across the red doghouse roof -->
+                <g stroke="#141414" stroke-width="3.0" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Tiny black nose tip pointing straight up toward star -->
+                    <circle cx="90" cy="54" r="6" fill="#141414"/>
+                    <!-- Rounded upturned classic profile head resting on left ridge -->
+                    <path d="M124 126 C124 102, 118 76, 108 64 C99 54, 83 54, 76 66 C69 78, 69 96, 67 108 C65 118, 72 126, 84 126 Z" fill="#ffffff"/>
+                    <!-- Peaceful closed horizontal eye line -->
+                    <path d="M78 100 Q84 102 89 99" fill="none" stroke-width="2.4"/>
+
+                    <!-- Flat resting body + upright hind foot on right ridge -->
+                    <path d="M122 126 C122 110, 140 100, 160 102 C174 103, 182 110, 194 109 L193 95 C192 84, 206 81, 211 91 C215 99, 217 112, 216 126 Z" fill="#ffffff"/>
+                    <!-- Subtle hind foot toe ticks -->
+                    <path d="M204 86 L206 91 M209 89 L210 94" fill="none" stroke-width="2.0"/>
+
+                    <!-- Resting front paw curled over edge of red roof -->
+                    <path d="M148 122 C146 132, 152 140, 162 138 C168 136, 170 128, 168 122" fill="#ffffff"/>
+                    <path d="M155 131 L156 137 M162 130 L163 136" fill="none" stroke-width="1.9"/>
+
+                    <!-- Iconic black floppy ear hanging straight down over red roof -->
+                    <path d="M91 126 C87 136, 87 166, 92 178 C96 184, 102 180, 102 166 C103 150, 101 134, 98 126 Z" fill="#141414"/>
+                </g>
+
+                <!-- Colorful C9 Christmas lights draped in two scalloped loops across the red roof -->
+                <g fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round">
+                    <!-- Wire curling from Woodstock up toward Snoopy's nose star -->
+                    <path d="M108 62 Q122 58 130 46 Q138 36 150 56"/>
+                    <!-- Two big U-loops across roof -->
+                    <path d="M56 164 Q102 214 148 164 Q190 208 238 148"/>
+                    <path d="M62 136 Q104 176 150 128 Q192 174 234 128"/>
+                </g>
+
+                <!-- Colorful C9 vintage glass bulbs with twinkling classes -->
+                <g stroke="#141414" stroke-width="1.7">
+                    <!-- Far left hanging orange-red bulb -->
+                    <g transform="translate(46, 162) rotate(-110)"><ellipse class="fairy-bulb-a" cx="0" cy="7" rx="4.5" ry="7.8" fill="#ff5a26"/><rect x="-2.4" y="-1" width="4.8" height="3.2" fill="#2d6a4f"/></g>
+                    <!-- Left outer & inner bulbs -->
+                    <g transform="translate(64, 192) rotate(-148)"><ellipse class="fairy-bulb-b" cx="0" cy="7" rx="4.5" ry="7.6" fill="#2196f3"/><rect x="-2.4" y="-1" width="4.8" height="3.2" fill="#2d6a4f"/></g>
+                    <g transform="translate(97, 200) rotate(-176)"><ellipse class="fairy-bulb-c" cx="0" cy="7" rx="4.6" ry="7.8" fill="#28a745"/><rect x="-2.4" y="-1" width="4.8" height="3.2" fill="#2d6a4f"/></g>
+                    <g transform="translate(132, 188) rotate(148)"><ellipse class="fairy-bulb-a" cx="0" cy="7" rx="4.5" ry="7.6" fill="#9c51d6"/><rect x="-2.4" y="-1" width="4.8" height="3.2" fill="#2d6a4f"/></g>
+                    <g transform="translate(154, 184) rotate(-156)"><ellipse class="fairy-bulb-b" cx="0" cy="7" rx="4.6" ry="7.8" fill="#ff6b1a"/><rect x="-2.4" y="-1" width="4.8" height="3.2" fill="#2d6a4f"/></g>
+                    <g transform="translate(188, 194) rotate(-182)"><ellipse class="fairy-bulb-c" cx="0" cy="7" rx="4.5" ry="7.6" fill="#2196f3"/><rect x="-2.4" y="-1" width="4.8" height="3.2" fill="#2d6a4f"/></g>
+                    <g transform="translate(216, 180) rotate(142)"><ellipse class="fairy-bulb-a" cx="0" cy="7" rx="4.6" ry="7.8" fill="#ffea00"/><rect x="-2.4" y="-1" width="4.8" height="3.2" fill="#2d6a4f"/></g>
+                    <g transform="translate(232, 160) rotate(125)"><ellipse class="fairy-bulb-b" cx="0" cy="7" rx="4.6" ry="7.8" fill="#28a745"/><rect x="-2.4" y="-1" width="4.8" height="3.2" fill="#2d6a4f"/></g>
+                    <g transform="translate(242, 138) rotate(98)"><ellipse class="fairy-bulb-c" cx="0" cy="7" rx="4.3" ry="7.4" fill="#ff6b1a"/><rect x="-2.2" y="-1" width="4.4" height="3.0" fill="#2d6a4f"/></g>
+                    <g transform="translate(252, 174) rotate(102)"><ellipse class="fairy-bulb-a" cx="0" cy="7" rx="4.4" ry="7.4" fill="#28a745"/><rect x="-2.2" y="-1" width="4.4" height="3.0" fill="#2d6a4f"/></g>
+                    <!-- Upper roof inner bright bulbs -->
+                    <g transform="translate(132, 146) rotate(95)"><ellipse class="fairy-bulb-b" cx="0" cy="7" rx="4.5" ry="7.6" fill="#ffea00"/><rect x="-2.3" y="-1" width="4.6" height="3.0" fill="#2d6a4f"/></g>
+                    <g transform="translate(154, 152) rotate(120)"><ellipse class="fairy-bulb-c" cx="0" cy="7" rx="4.5" ry="7.5" fill="#28a745"/><rect x="-2.3" y="-1" width="4.6" height="3.0" fill="#2d6a4f"/></g>
+                    <!-- Dangling green bulb held by Woodstock -->
+                    <g transform="translate(148, 74) rotate(-32)"><ellipse class="fairy-bulb-a" cx="0" cy="6.5" rx="4.2" ry="7.0" fill="#27b85c"/><rect x="-2.2" y="-1" width="4.4" height="2.8" fill="#1e5c37"/></g>
+                </g>
+
+                <!-- Woodstock standing on Snoopy's belly with red-and-green striped knitted winter hat -->
+                <g stroke="#141414" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Skinny feet & legs on Snoopy's tummy -->
+                    <path d="M160 95 L158 102 M153 102 L162 102 M166 95 L167 102 M163 102 L173 102" fill="none" stroke-width="2.2"/>
+                    <!-- Cute canary yellow tail -->
+                    <path d="M174 84 L194 78 L190 92 L173 90 Z" fill="#ffd700" stroke-width="2.1"/>
+                    <!-- Plump little yellow bird body & wings holding the string -->
+                    <path d="M159 86 C155 76, 160 66, 169 66 C175 67, 177 78, 173 90 C168 96, 161 94, 159 86 Z" fill="#ffd700" stroke-width="2.2"/>
+                    <path d="M162 72 L146 60 L149 66 L160 76" fill="#ffd700" stroke-width="2.0"/>
+                    <!-- Round head + pointed yellow beak facing left -->
+                    <path d="M158 52 C154 44, 161 36, 171 38 C178 40, 181 50, 177 58 C172 66, 161 65, 158 52 Z" fill="#ffd700" stroke-width="2.2"/>
+                    <path d="M158 43 L149 48 C148 52, 152 57, 159 56 Z" fill="#ffd700" stroke-width="2.1"/>
+                    <ellipse cx="163.5" cy="48" rx="1.4" ry="2.0" fill="#141414" stroke="none"/>
+
+                    <!-- Striped knitted red-and-green winter hat -->
+                    <path d="M171 37 C178 28, 191 22, 198 18 C202 26, 200 44, 190 56 C183 48, 177 42, 171 37 Z" fill="#e6282e" stroke-width="2.2"/>
+                    <!-- Green horizontal knit stripes on hat -->
+                    <path d="M176 41 Q186 35 196 31 M181 47 Q190 42 197 39 M185 52 Q192 48 195 47" fill="none" stroke="#3a9d4f" stroke-width="3.6"/>
+                    <path d="M174 36 C182 42, 188 49, 192 57 L186 60 C181 52, 175 45, 169 40 Z" fill="#3a9d4f" stroke-width="2.0"/>
+                    <!-- Cute green leafy pom-pom tuft on top -->
+                    <path d="M198 18 C202 10, 208 12, 206 19 C212 16, 214 23, 207 24 C211 28, 204 31, 201 25 Z" fill="#3a9d4f" stroke-width="1.9"/>
+                </g>
+
+                <!-- Puffy white scalloped snowbanks along very bottom -->
+                <path d="M-2 262 Q22 250 48 264 Q76 254 102 268 Q134 256 164 270 Q198 256 232 268 Q266 254 302 264 L302 302 L-2 302 Z" fill="#ffffff" stroke="#141414" stroke-width="2.6"/>
+                <path d="M40 278 Q62 272 86 280 M184 278 Q210 272 238 282" fill="none" stroke="#141414" stroke-width="2.0" stroke-linecap="round"/>
+            </symbol>
+
+            <!-- 3. 1001088223.jpg: Classic Charles M. Schulz vintage card — Woodstock, tiny tree & Snoopy -->
+            <symbol id="art-snoopy-schulz" viewBox="0 0 360 300">
+                <!-- Warm textured vintage cream greeting-card paper -->
+                <rect x="0" y="0" width="360" height="300" fill="#f9f5ed"/>
+
+                <!-- Pale vintage halftone sky-blue snow shadow beneath characters -->
+                <path d="M32 234 Q78 228 128 232 Q200 226 276 230 Q314 231 328 238 Q324 244 272 246 Q180 250 96 248 Q42 246 32 239 Z" fill="#b4cedb"/>
+                <!-- Hand-drawn sketchy ink ground contour ticks -->
+                <g stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <path d="M42 230 Q74 228 120 229"/>
+                    <path d="M168 228 Q230 226 294 228"/>
+                    <path d="M52 226 C56 222, 66 222, 70 226"/>
+                    <path d="M294 224 C300 220, 310 220, 314 224"/>
+                </g>
+
+                <!-- Tiny scraggly Charlie Brown Christmas tree (center-left) -->
+                <g stroke="#141414" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Crossed wooden stand -->
+                    <path d="M116 218 L142 206 L160 212 L134 226 Z" fill="#c88946"/>
+                    <path d="M122 212 L148 226 L164 218 L138 206 Z" fill="#d49652"/>
+                    <path d="M128 220 L134 238 L144 235 L140 217" fill="#c88946"/>
+                    <line x1="116" y1="224" x2="132" y2="238" stroke-width="2.4"/>
+                    <line x1="164" y1="222" x2="144" y2="235" stroke-width="2.4"/>
+
+                    <!-- Classic crooked slender trunk -->
+                    <path d="M140 220 Q138 178 134 128" fill="none" stroke-width="3.2"/>
+
+                    <!-- Sparse classic spiky green pine branches -->
+                    <g fill="#4f9d73" stroke="#4f9d73" stroke-width="8" stroke-linecap="round">
+                        <line x1="138" y1="194" x2="112" y2="178"/>
+                        <line x1="138" y1="198" x2="164" y2="180"/>
+                        <line x1="137" y1="172" x2="110" y2="152"/>
+                        <line x1="136" y1="170" x2="166" y2="154"/>
+                        <line x1="135" y1="146" x2="120" y2="132"/>
+                        <line x1="135" y1="148" x2="150" y2="134"/>
+                    </g>
+                    <!-- Sketchy black ink needle strokes over green branches -->
+                    <g fill="none" stroke="#141414" stroke-width="2.0">
+                        <path d="M138 194 L112 178 M124 185 L122 177 M118 182 L114 185 M129 189 L126 196"/>
+                        <path d="M138 198 L164 180 M150 189 L151 180 M157 185 L162 189 M146 192 L149 199"/>
+                        <path d="M137 172 L110 152 M122 162 L120 153 M116 156 L111 161 M128 166 L124 174"/>
+                        <path d="M136 170 L166 154 M149 162 L148 153 M156 159 L161 164 M146 164 L149 172"/>
+                        <path d="M135 146 L120 132 M127 139 L126 131 M135 148 L150 134 M142 141 L148 143"/>
+                    </g>
+
+                    <!-- Bright golden hand-drawn 5-point star perched slightly tilted on top -->
+                    <path d="M130 96 L136 107 L148 108 L139 116 L142 128 L131 121 L120 128 L123 116 L114 108 L126 107 Z" fill="#f5dc33" stroke="#141414" stroke-width="2.6"/>
+                </g>
+
+                <!-- Woodstock on left wearing oversized floppy red Santa hat -->
+                <g stroke="#141414" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Feet & little tail -->
+                    <path d="M78 219 L76 226 L98 226 C96 221, 90 218, 86 218" fill="#f6d42e"/>
+                    <path d="M68 206 L53 203 L56 216 L69 214 Z" fill="#f6d42e"/>
+                    <!-- Body & tiny smiling profile head facing right -->
+                    <path d="M74 218 C72 206, 76 196, 80 188 C74 184, 72 176, 76 168 C82 162, 92 163, 98 170 C102 174, 100 182, 94 185 C88 188, 84 196, 86 206 C88 212, 88 218, 86 220 Z" fill="#f6d42e"/>
+                    <!-- Tiny wing stroke, smiling arc & eye dot -->
+                    <path d="M79 196 Q83 201 79 208" fill="none" stroke-width="2.1"/>
+                    <path d="M84 182 Q89 184 93 179" fill="none" stroke-width="2.0"/>
+                    <circle cx="88" cy="172" r="1.4" fill="#141414" stroke="none"/>
+
+                    <!-- Floppy red Santa hat draping left behind Woodstock -->
+                    <path d="M78 164 C66 154, 46 162, 42 182 L40 198 L54 198 C56 184, 62 176, 72 174 Z" fill="#dc352e"/>
+                    <path d="M76 160 C82 166, 80 178, 72 184 C65 186, 61 182, 64 174 C67 166, 71 160, 76 160 Z" fill="#ffffff"/>
+                    <circle cx="42" cy="204" r="7" fill="#ffffff"/>
+                </g>
+
+                <!-- Authentic classic vintage Snoopy on right facing LEFT with Santa hat -->
+                <g stroke="#141414" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+                    <!-- Little curved white tail pointing right behind hip -->
+                    <path d="M268 188 C278 184, 286 188, 288 194 C282 199, 274 197, 267 194 Z" fill="#ffffff"/>
+
+                    <!-- Upright rounded body & iconic big flat-bottomed standing feet facing left -->
+                    <path d="M242 142 C230 156, 224 176, 226 196 C227 204, 232 208, 236 212 L212 214 C205 216, 206 226, 214 227 L276 227 C284 226, 285 214, 276 212 L262 210 C268 198, 271 180, 267 162 C264 152, 260 144, 256 140 Z" fill="#ffffff"/>
+                    <!-- Classic toe lines & black back spot hint -->
+                    <path d="M217 215 L218 225 M226 215 L226 225 M236 213 L236 224" fill="none" stroke-width="2.4"/>
+                    <path d="M265 168 C260 169, 259 179, 265 182 Z" fill="#141414" stroke="none"/>
+                    <!-- Cute resting arm & paw lines -->
+                    <path d="M244 162 C238 172, 238 186, 246 192 C252 196, 258 191, 255 182" fill="#ffffff" stroke-width="2.8"/>
+                    <path d="M248 185 L250 191 M252 183 L254 188" fill="none" stroke-width="2.0"/>
+
+                    <!-- Simple thin classic black collar -->
+                    <path d="M238 140 Q248 144 260 140" fill="none" stroke-width="3.6"/>
+
+                    <!-- Classic 1960s Schulz Snoopy profile head facing left -->
+                    <path d="M238 140 C222 142, 206 140, 194 134 C180 126, 178 108, 190 96 C202 84, 214 78, 224 72 C240 66, 264 76, 266 96 C268 112, 266 128, 260 140 Z" fill="#ffffff"/>
+                    <!-- Signature small black oval nose tip near left snout edge -->
+                    <circle cx="187" cy="130" r="5.6" fill="#141414"/>
+                    <circle cx="186" cy="128.5" r="2.2" fill="#ffffff" stroke="none"/>
+                    <!-- Tiny vertical slanted eye & gentle smiling cheek -->
+                    <path d="M222 95 L224 102" fill="none" stroke-width="3.0"/>
+                    <path d="M228 128 Q242 132 250 122" fill="none" stroke-width="2.3"/>
+                    <!-- Black ear peeking behind head under Santa hat cuff -->
+                    <path d="M262 96 C258 106, 260 118, 267 122 C273 122, 274 106, 270 96 Z" fill="#141414"/>
+
+                    <!-- Iconic oversized red Santa hat draping right -->
+                    <path d="M220 72 C226 42, 250 38, 264 46 C284 44, 300 54, 298 84 L290 126 L274 128 C272 110, 270 96, 266 86 C250 76, 232 76, 220 72 Z" fill="#dc352e"/>
+                    <!-- Fluffy white Santa hat fur brim -->
+                    <path d="M214 74 C226 62, 252 60, 266 68 L266 82 C250 78, 226 78, 214 82 Z" fill="#ffffff"/>
+                    <!-- Round white pom-pom at hat tip -->
+                    <circle cx="282" cy="134" r="9.5" fill="#ffffff"/>
+                </g>
+
+                <!-- Hand-lettered classic "SCHULZ" signature below Snoopy -->
+                <g fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- S -->
+                    <path d="M266 250 C258 249, 258 254, 264 255 C269 256, 269 261, 260 261"/>
+                    <!-- C -->
+                    <path d="M277 251 C271 251, 271 260, 278 260"/>
+                    <!-- H -->
+                    <path d="M282 248 L282 260 M288 248 L288 260 M282 254 L288 254"/>
+                    <!-- U -->
+                    <path d="M293 251 L293 259 C293 261, 299 261, 299 258 L299 251"/>
+                    <!-- L -->
+                    <path d="M304 248 L304 260 L309 260"/>
+                    <!-- Z -->
+                    <path d="M312 251 L319 251 L312 260 L320 260"/>
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Background Canvas: Twin Sparks, Luminous Flower Bloom, 3D Christmas Tree, Gifts & Word-Snow -->
+    <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+    <!-- Top-Left Tree Mode Toggle & Build Progress Pill -->
+    <button id="treeModeBtn" type="button" aria-label="Cambiar modo del árbol de Navidad"
+        class="fixed top-4 left-4 z-50 hidden items-center gap-2 px-3.5 py-2.5 rounded-full backdrop-blur-md border text-gold-light text-xs sm:text-sm font-mono hover:bg-burgundy/60 hover:border-gold transition-all duration-300 cursor-pointer">
+        <svg class="w-4 h-4 text-gold-light drop-shadow-[0_0_6px_rgba(255,228,143,0.9)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.2 5.4L20 8l-4.2 3.8 1.2 5.7L12 14.6 7 17.5l1.2-5.7L4 8l5.8-.6L12 2z"/>
+        </svg>
+        <span id="treeProgressText" class="text-[11px] sm:text-xs font-semibold">0%</span>
+        <span id="treeModeLabel" class="hidden sm:inline font-serif text-xs text-ivory/90">• Encender todo</span>
+    </button>
+
+    <!-- Top-Right Subtle Christmas Chime Music Toggle -->
+    <button id="musicToggle" type="button" aria-label="Activar o silenciar melodía navideña"
+        class="fixed top-4 right-4 z-50 flex items-center gap-2 px-3.5 py-2.5 rounded-full backdrop-blur-md border text-gold-light text-xs sm:text-sm font-sans hover:bg-burgundy/60 hover:border-gold transition-all duration-300 cursor-pointer">
+        <span class="flex items-end gap-[2.5px] h-3" aria-hidden="true">
+            <span class="eq-bar eq-bar-1"></span>
+            <span class="eq-bar eq-bar-2"></span>
+            <span class="eq-bar eq-bar-3"></span>
+        </span>
+        <span id="musicLabel" class="hidden sm:inline text-xs font-medium tracking-wide text-ivory/90">Música</span>
+    </button>
+
+    <!-- Desktop Left-Stage Minimal Caption Below the 3D Tree -->
+    <div id="treeStageHud" class="hidden lg:flex fixed left-0 bottom-28 w-[46%] z-10 flex-col items-center justify-center text-center px-6">
+        <p class="font-mono tracking-[0.42em] text-[11px] uppercase text-gold-light/85 drop-shadow-[0_0_10px_rgba(255,228,143,0.45)] mb-1">
+            Merry Christmas
+        </p>
+        <p id="treeStageHint" class="font-serif italic text-xs text-ivory/65 transition-opacity duration-700">
+            Deslizá las palabras para iluminar el árbol
+        </p>
+        <div class="mt-2.5 w-36 h-[2.5px] rounded-full bg-white/10 overflow-hidden">
+            <div id="treeProgressBar" class="h-full w-0 bg-gradient-to-r from-ember via-gold to-gold-light transition-all duration-300"></div>
+        </div>
+    </div>
+
+    <!-- Subtle kinet.wave-inspired Creative Code Panel at the Bottom -->
+    <div id="codePanel" aria-hidden="true">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 pt-2 pb-1 flex items-center justify-between text-[10px] font-mono text-white/35">
+            <span class="tracking-widest">navidad.wave • 2026</span>
+            <span class="hidden sm:inline tracking-wider text-gold-light/35">brandon &amp; gretha</span>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-full overflow-hidden font-mono text-[9.5px] sm:text-[10.5px] leading-[1.45]">
+            <div class="code-scroll-inner">
+                <div class="text-white/35 space-y-0.5 pb-4">
+                    <p><span class="text-emerald-400/55"># Para vos, mi amor, Gretha — Navidad 2026</span></p>
+                    <p><span class="text-gold/55">def</span> <span class="text-sky-300/50">build_tree</span>(height=<span class="text-amber-200/50">1.0</span>, star=<span class="text-rose-300/50">"Belen"</span>, gifts=<span class="text-amber-200/50">4</span>):</p>
+                    <p class="pl-4">heart = align(brandon, gretha, center=<span class="text-rose-300/50">"Dios"</span>)</p>
+                    <p class="pl-4">sparks = bloom_flowers(gold=<span class="text-amber-200/50">#ffd166</span>, magenta=<span class="text-pink-400/50">#e82e82</span>)</p>
+                    <p class="pl-4">tiers = sprout_pines(layers=<span class="text-amber-200/50">9</span>, frost=<span class="text-emerald-300/50">True</span>, glow=<span class="text-amber-200/50">0.94</span>)</p>
+                    <p class="pl-4">garlands = weave_spirals(crimson=<span class="text-rose-400/50">#d62828</span>, gold=<span class="text-gold/55">#ffd166</span>)</p>
+                    <p class="pl-4">ornaments = add_snoopy(hat=<span class="text-emerald-300/50">True</span>, woodstock=<span class="text-amber-200/50">True</span>, doghouse=<span class="text-rose-300/50">"lights"</span>)</p>
+                    <p class="pl-4"><span class="text-gold/55">for</span> moment <span class="text-gold/55">in</span> our_story(paciencia, respeto, humildad):</p>
+                    <p class="pl-8">celebrate(familia, audrey, recuerdos_sencillos)</p>
+                    <p class="pl-8"><span class="text-gold/55">if</span> moment.is_difficult: stay_same_side(lugar_seguro=<span class="text-emerald-300/50">True</span>)</p>
+                    <p class="pl-4"><span class="text-gold/55">return</span> <span class="text-rose-300/50">"Feliz Navidad, mi amor — Te elijo a vos ❤️"</span></p>
+                </div>
+                <div class="text-white/35 space-y-0.5 pb-4">
+                    <p><span class="text-emerald-400/55"># Para vos, mi amor, Gretha — Navidad 2026</span></p>
+                    <p><span class="text-gold/55">def</span> <span class="text-sky-300/50">build_tree</span>(height=<span class="text-amber-200/50">1.0</span>, star=<span class="text-rose-300/50">"Belen"</span>, gifts=<span class="text-amber-200/50">4</span>):</p>
+                    <p class="pl-4">heart = align(brandon, gretha, center=<span class="text-rose-300/50">"Dios"</span>)</p>
+                    <p class="pl-4">sparks = bloom_flowers(gold=<span class="text-amber-200/50">#ffd166</span>, magenta=<span class="text-pink-400/50">#e82e82</span>)</p>
+                    <p class="pl-4">tiers = sprout_pines(layers=<span class="text-amber-200/50">9</span>, frost=<span class="text-emerald-300/50">True</span>, glow=<span class="text-amber-200/50">0.94</span>)</p>
+                    <p class="pl-4">garlands = weave_spirals(crimson=<span class="text-rose-400/50">#d62828</span>, gold=<span class="text-gold/55">#ffd166</span>)</p>
+                    <p class="pl-4">ornaments = add_snoopy(hat=<span class="text-emerald-300/50">True</span>, woodstock=<span class="text-amber-200/50">True</span>, doghouse=<span class="text-rose-300/50">"lights"</span>)</p>
+                    <p class="pl-4"><span class="text-gold/55">for</span> moment <span class="text-gold/55">in</span> our_story(paciencia, respeto, humildad):</p>
+                    <p class="pl-8">celebrate(familia, audrey, recuerdos_sencillos)</p>
+                    <p class="pl-8"><span class="text-gold/55">if</span> moment.is_difficult: stay_same_side(lugar_seguro=<span class="text-emerald-300/50">True</span>)</p>
+                    <p class="pl-4"><span class="text-gold/55">return</span> <span class="text-rose-300/50">"Feliz Navidad, mi amor — Te elijo a vos ❤️"</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. OPENING ENVELOPE / GOLDEN WAX SEAL COVER SCREEN -->
+    <section id="coverScreen" aria-label="Portada de la carta de Navidad">
+        <div class="cover-panel w-full max-w-md rounded-3xl px-7 py-9 sm:px-10 sm:py-11 text-center relative overflow-hidden">
+            <!-- Uploaded Snoopy Image 1 (1001088224.jpg) framed in antique gold on the cover -->
+            <div class="flex justify-center mb-5">
+                <div class="snoopy-artwork-frame relative w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden bg-[#123d66]">
+                    <img src="1001088224.jpg"
+                         alt="Snoopy feliz con gorro de Navidad frente al árbol y la ciudad iluminada"
+                         class="hidden w-full h-full object-cover"
+                         onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.classList.add('hidden');"
+                         onerror="this.remove();" />
+                    <svg viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="Snoopy feliz con gorro de Navidad frente al árbol y la ciudad iluminada">
+                        <use href="#art-snoopy-nyc"/>
+                    </svg>
+                </div>
+            </div>
+
+            <p class="font-mono uppercase tracking-[0.34em] text-[11px] text-gold-light/80 mb-3">
+                Navidad 2026
+            </p>
+
+            <h1 class="font-script text-4xl sm:text-5xl text-gold-light drop-shadow-[0_0_18px_rgba(241,196,83,0.45)] leading-tight mb-3">
+                Para vos, mi amor
+            </h1>
+            <p class="font-display italic text-xl sm:text-2xl text-ivory tracking-wide mb-2">
+                Gretha ❤️
+            </p>
+
+            <div class="gold-divider w-32 mx-auto my-5"></div>
+
+            <p class="font-serif italic text-sm text-ivory/75 leading-relaxed mb-8">
+                “Hay luces que se encienden solo cuando dos chispas se encuentran.”
+            </p>
+
+            <!-- Interactive Golden Wax Seal Button -->
+            <div class="flex flex-col items-center gap-4">
+                <button id="openLetterBtn" type="button" class="wax-seal-btn" aria-label="Abrir la carta de Navidad para Gretha">
+                    <div class="flex flex-col items-center justify-center text-gold-light">
+                        <span class="font-script text-3xl leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">G &amp; B</span>
+                        <svg class="w-4 h-4 mt-1 text-gold-light/95" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </button>
+                <span class="font-sans text-xs tracking-[0.2em] uppercase text-gold-light/85 animate-pulse">
+                    Tocá el sello para abrir tu carta
+                </span>
+            </div>
+
+            <p class="mt-8 font-serif text-xs text-ivory/50">
+                Con todo mi cariño, Brandon Medrano
+            </p>
+        </div>
+    </section>
+
+    <!-- 2. MAIN LETTER CONTENT -->
+    <main id="letterWrapper" class="relative z-10 min-h-screen w-full px-4 pt-36 pb-32 sm:px-6 sm:pt-40 sm:pb-36 lg:px-10 lg:pt-32 lg:pb-36 flex flex-col items-center lg:items-end justify-start hidden">
+        
+        <article class="parchment-card w-full max-w-2xl lg:w-[52%] xl:w-[49%] lg:mr-2 xl:mr-8 rounded-2xl p-1.5 sm:p-3 relative">
+
+            <!-- Uploaded Snoopy Image 2 (1001088225.jpg): Snoopy sleeping on red doghouse with Woodstock & C9 lights -->
+            <div class="snoopy-doghouse-glow absolute -top-[88px] sm:-top-[108px] left-1/2 -translate-x-1/2 w-[144px] sm:w-[184px] aspect-square z-20 pointer-events-none select-none" aria-hidden="true">
+                <div class="snoopy-artwork-frame w-full h-full rounded-2xl overflow-hidden bg-[#236ec2]">
+                    <img src="1001088225.jpg"
+                         alt="Snoopy durmiendo en su casita roja con Woodstock sosteniendo las luces de Navidad"
+                         class="hidden w-full h-full object-cover"
+                         onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.classList.add('hidden');"
+                         onerror="this.remove();" />
+                    <svg viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="Snoopy durmiendo en su casita roja con Woodstock sosteniendo las luces de Navidad">
+                        <use href="#art-snoopy-doghouse"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="inner-gold-frame rounded-xl px-5 pt-20 pb-10 sm:px-10 sm:pt-24 sm:pb-12 md:px-12 md:pt-28 md:pb-14 relative">
+
+                <!-- Hanging Hallmark-style Snoopy Keepsake Bauble (Top Left) -->
+                <div class="snoopy-sway-left absolute top-0 left-2 sm:left-5 w-11 sm:w-14 z-10 pointer-events-none select-none" aria-hidden="true">
+                        </filter>
+                    </defs>
+
+                    <!-- Floating little golden heart above Snoopy & Woodstock -->
+                    <path class="snoopy-heart-float" d="M168 18 C168 14, 162.5 14, 162.5 18 C162.5 22, 168 26, 168 26 C168 26, 173.5 22, 173.5 18 C173.5 14, 168 14, 168 18 Z" fill="#ffe48f" stroke="#151217" stroke-width="1"/>
+
+                    <!-- Iconic Peanuts red doghouse roof with horizontal wood plank seams -->
+                    <path d="M34 84 L286 84 L304 122 L16 122 Z" fill="url(#dhRoofGrad)" class="peanuts-ink" stroke-width="2.6"/>
+                    <!-- Wood siding plank lines characteristic of Charles Schulz's doghouse -->
+                    <path d="M29 94 L291 94 M25 104 L295 104 M20 113 L300 113" stroke="#151217" stroke-width="1.6" stroke-opacity="0.58"/>
+                    <!-- Red ridge peak cap along y=80..86 -->
+                    <path d="M31 80 L289 80 L287 86 L33 86 Z" fill="#e63946" class="peanuts-ink" stroke-width="2.2"/>
+                    <!-- Soft snow accents on far left & right roof corners (clear of Snoopy) -->
+                    <path d="M29 80 C40 76, 56 77, 68 80 L67 84 C54 85, 42 84, 31 83 Z" fill="#fcf8f2" class="peanuts-ink" stroke-width="1.6"/>
+                    <path d="M248 80 C260 76, 276 76, 291 80 L289 83 C276 85, 261 84, 248 84 Z" fill="#fcf8f2" class="peanuts-ink" stroke-width="1.6"/>
+
+                    <!-- Classic Charlie Brown Christmas C9 fairy light strand -->
+                    <path d="M24 94 Q58 112 92 96 T160 100 T228 96 T296 94" stroke="#151217" stroke-width="1.9" fill="none"/>
+                    <path d="M24 94 Q58 112 92 96 T160 100 T228 96 T296 94" stroke="rgba(255,228,143,0.45)" stroke-width="0.9" fill="none"/>
+                    <g>
+                        <rect x="47" y="102" width="4" height="4" rx="1" fill="#2d6a4f" stroke="#151217" stroke-width="0.8"/>
+                        <ellipse class="fairy-bulb-a" cx="49" cy="109" rx="3.4" ry="4.8" fill="#ffd60a" stroke="#151217" stroke-width="0.9"/>
+
+                        <rect x="82" y="96" width="4" height="4" rx="1" fill="#2d6a4f" stroke="#151217" stroke-width="0.8"/>
+                        <ellipse class="fairy-bulb-b" cx="84" cy="103" rx="3.4" ry="4.8" fill="#ff4d6d" stroke="#151217" stroke-width="0.9"/>
+
+                        <rect x="118" y="99" width="4" height="4" rx="1" fill="#2d6a4f" stroke="#151217" stroke-width="0.8"/>
+                        <ellipse class="fairy-bulb-c" cx="120" cy="106" rx="3.4" ry="4.8" fill="#34d399" stroke="#151217" stroke-width="0.9"/>
+
+                        <rect x="156" y="100" width="4" height="4" rx="1" fill="#2d6a4f" stroke="#151217" stroke-width="0.8"/>
+                        <ellipse class="fairy-bulb-a" cx="158" cy="107" rx="3.4" ry="4.8" fill="#60a5fa" stroke="#151217" stroke-width="0.9"/>
+
+                        <rect x="194" y="98" width="4" height="4" rx="1" fill="#2d6a4f" stroke="#151217" stroke-width="0.8"/>
+                        <ellipse class="fairy-bulb-b" cx="196" cy="105" rx="3.4" ry="4.8" fill="#ff9f1c" stroke="#151217" stroke-width="0.9"/>
+
+                        <rect x="230" y="96" width="4" height="4" rx="1" fill="#2d6a4f" stroke="#151217" stroke-width="0.8"/>
+                        <ellipse class="fairy-bulb-c" cx="232" cy="103" rx="3.4" ry="4.8" fill="#ff4d6d" stroke="#151217" stroke-width="0.9"/>
+
+                        <rect x="266" y="99" width="4" height="4" rx="1" fill="#2d6a4f" stroke="#151217" stroke-width="0.8"/>
+                        <ellipse class="fairy-bulb-a" cx="268" cy="106" rx="3.4" ry="4.8" fill="#ffd60a" stroke="#151217" stroke-width="0.9"/>
+                    </g>
+
+                    <!-- Classic Charles Schulz Snoopy lying flat on his back & Woodstock perched on his tummy -->
+                    <g filter="url(#stickerDoghouse)">
+                        <!-- Tiny curled beagle tail on left hip -->
+                        <path d="M98 77 C89 78, 84 72, 85 66 C86 63, 89 64, 89 67 C89 71, 93 73, 100 73 Z" fill="#ffffff" class="peanuts-ink" stroke-width="2.2"/>
+
+                        <!-- Far hind foot peeking slightly behind -->
+                        <path d="M101 79 C98 68, 97 53, 98 44 C98 37, 108 36, 110 43 C111 50, 111 66, 110 79 Z" fill="#ebe4d8" class="peanuts-ink" stroke-width="2.1"/>
+
+                        <!-- Continuous Snoopy body: near upright foot, hip, flat back on ridge, plump tummy & chest -->
+                        <path d="M93 80 C91 70, 88 55, 89 44 C89 36, 102 35, 104 44 C105 51, 105 59, 109 62 C116 61, 126 57, 136 55 C151 52, 168 54, 179 66 L182 80 Z" fill="#ffffff" class="peanuts-ink" stroke-width="2.5"/>
+                        <!-- Classic upright beagle toe ticks -->
+                        <path d="M95 39 L96.5 44.5 M100 40 L101 45.5" class="peanuts-ink" stroke-width="1.6"/>
+                        <!-- Signature black saddle spot along Snoopy's resting back -->
+                        <path d="M121 79.5 C121 70.5, 143 70.5, 143 79.5 Z" fill="#151217"/>
+                        <!-- Bent arm & resting paw across his tummy -->
+                        <path d="M169 63 C161 60, 152 60, 146 64 C143 66, 145 71, 150 70 C157 69, 166 72, 173 76" fill="#ffffff" class="peanuts-ink" stroke-width="2.2"/>
+                        <path d="M147 65 L149 68 M149.5 63.5 L151.5 66.5" class="peanuts-ink" stroke-width="1.4"/>
+
+                        <!-- Classic simple red collar -->
+                        <path d="M178 65 L183 80 L191 80 L185 63 Z" fill="#d62828" class="peanuts-ink" stroke-width="2.1"/>
+
+                        <!-- Festive red Santa hat tucked behind his forehead (leaves full iconic face unobstructed) -->
+                        <path d="M183 51 C173 40, 165 43, 161 49 L178 58 Z" fill="#d62828" class="peanuts-ink" stroke-width="2.1"/>
+                        <circle cx="159.5" cy="49.5" r="3.6" fill="#ffffff" class="peanuts-ink" stroke-width="1.8"/>
+                        <path d="M180 54 Q181 47 187 43" stroke="#151217" stroke-width="6.8" stroke-linecap="round" fill="none"/>
+                        <path d="M180 54 Q181 47 187 43" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+
+                        <!-- Iconic Snoopy head lying back looking up at the starry sky -->
+                        <path d="M185 64 C181 55, 182 46, 189 44 C195 43, 199 44, 203 36 C206 29, 211 23, 218 24 C226 25, 231 32, 229 43 C228 50, 227 56, 227 62 C227 72, 221 80, 212 80 L191 80 Z" fill="#ffffff" class="peanuts-ink" stroke-width="2.5"/>
+                        <!-- Glossy big black oval nose with crisp highlight -->
+                        <ellipse cx="218" cy="23.5" rx="7.2" ry="5.4" transform="rotate(-8 218 23.5)" fill="#151217"/>
+                        <ellipse cx="215.5" cy="21.6" rx="2.2" ry="1.1" transform="rotate(-20 215.5 21.6)" fill="#ffffff"/>
+                        <!-- Closed peaceful sleeping eye, floating eyebrow & contented Peanuts smile -->
+                        <path d="M205 51 Q208.5 47.5 212 51.5" class="peanuts-ink" stroke-width="2.0" fill="none"/>
+                        <path d="M197 46 Q200 43 203.5 45" class="peanuts-ink" stroke-width="1.6" fill="none"/>
+                        <path d="M222 44 Q221 57 210 60" class="peanuts-ink" stroke-width="1.7" fill="none"/>
+                        <path d="M209.5 58 L210.5 61.5" class="peanuts-ink" stroke-width="1.5"/>
+
+                        <!-- Classic black pear-shaped ear dangling lazily over the red ridge -->
+                        <path d="M196 63 C188 65, 181 79, 186 89 C191 96, 202 92, 204 80 C205 71, 202 64, 196 63 Z" fill="#151217"/>
+                        <path d="M190 75 C189 80, 190 85, 192.5 87" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+
+                        <!-- Authentic Charles Schulz Woodstock perched proudly on Snoopy's belly -->
+                        <g transform="translate(124, 27)">
+                            <!-- Skinny bird legs resting on belly curve -->
+                            <path d="M11 22 L10 29 M8 29 L12.5 29 M14 22 L15 29 M13 29 L17.5 29" class="peanuts-ink" stroke-width="1.5" fill="none"/>
+                            <!-- Tiny teardrop body & curved wing stroke -->
+                            <path d="M9 19 C7 15, 11 12, 16 14 C18 16, 17 22, 12 23 C9 23, 8 21, 9 19 Z" fill="#ffd60a" class="peanuts-ink" stroke-width="1.7"/>
+                            <path d="M10.5 16.5 Q13 18.5 11.2 21" class="peanuts-ink" stroke-width="1.2" fill="none"/>
+                            <!-- Classic round head + messy spiky crest feathers -->
+                            <path d="M12.5 8 L10 2 L14.5 5.5 L15 0.5 L18 5.2 L21 1.5 L19.8 6.5 C23 7.5, 22.8 14, 17 14.8 C12.2 15, 10 11.5, 12.5 8 Z" fill="#ffd60a" class="peanuts-ink" stroke-width="1.7"/>
+                            <!-- Long slender pointed beak facing Snoopy -->
+                            <path d="M21 9.4 L29.5 8.5 L21.5 12.2 Z" fill="#ffd60a" class="peanuts-ink" stroke-width="1.6"/>
+                            <path d="M21.5 10.6 L26.5 9.8" class="peanuts-ink" stroke-width="0.9"/>
+                            <!-- Vertical tiny black eye dot -->
+                            <ellipse cx="18.8" cy="9.2" rx="0.95" ry="1.45" fill="#151217"/>
+                            <!-- Tiny festive red scarf -->
+                            <path d="M11 13.8 Q14.5 15.8 18 13.8" stroke="#d62828" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <div class="inner-gold-frame rounded-xl px-5 pt-14 pb-10 sm:px-10 sm:pt-14 sm:pb-12 md:px-12 md:py-14 relative">
+
+                <!-- Hanging Hallmark-style Snoopy Keepsake Bauble (Top Left) -->
+                <div class="snoopy-sway-left absolute top-0 left-3 sm:left-6 w-12 sm:w-16 z-10 pointer-events-none select-none" aria-hidden="true">
+                    <svg viewBox="0 0 80 120" class="w-full h-auto drop-shadow-[0_6px_12px_rgba(0,0,0,0.68)]" fill="none">
+                        <defs>
+                            <radialGradient id="baubleRedGrad" cx="35%" cy="32%" r="68%">
+                                <stop offset="0%" stop-color="#ff5c77"/>
+                                <stop offset="52%" stop-color="#b5122b"/>
+                                <stop offset="100%" stop-color="#4e0614"/>
+                            </radialGradient>
+                            <clipPath id="clipSnoopyBauble">
+                                <circle cx="40" cy="68" r="19.5"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Golden string & cap -->
+                        <line x1="40" y1="0" x2="40" y2="31" stroke="#f1c453" stroke-width="1.6" stroke-opacity="0.9"/>
+                        <circle cx="40" cy="32" r="3.6" stroke="#ffe48f" stroke-width="1.4"/>
+                        <rect x="32" y="34.5" width="16" height="8" rx="2" fill="#e0b044" stroke="#151217" stroke-width="0.9"/>
+                        <!-- Crimson glass sphere -->
+                        <circle cx="40" cy="68" r="27.5" fill="url(#baubleRedGrad)" stroke="rgba(255,228,143,0.72)" stroke-width="1.5"/>
+                        <!-- Warm ivory porcelain cameo frame so authentic black-ink Snoopy reads crystal clear -->
+                        <circle cx="40" cy="68" r="20.5" fill="#fffdf8" stroke="#f1c453" stroke-width="1.6"/>
+                        <!-- Authentic Charles Schulz Snoopy profile inside cameo -->
+                        <g clip-path="url(#clipSnoopyBauble)">
+                            <g transform="translate(15, 50) scale(0.62)">
+                                <!-- Collar -->
+                                <path d="M26 42 Q34 46 41 42 L43 52 L24 52 Z" fill="#d62828" class="peanuts-ink" stroke-width="2.4"/>
+                                <!-- Classic Snoopy profile head -->
+                                <path d="M26 42 C18 39, 15 31, 16 22 C17 15, 24 11, 31 13 C35 14, 38 17, 42 17 C49 17, 57 16, 63 17.5 C68 19, 70 25, 66 30 C63 34, 56 35, 48 35 C45 38, 42 41, 40 42 Z" fill="#ffffff" class="peanuts-ink" stroke-width="2.7"/>
+                                <ellipse cx="67" cy="22.5" rx="5.5" ry="4.3" fill="#151217"/>
+                                <ellipse cx="65.2" cy="20.8" rx="1.6" ry="0.9" transform="rotate(-20 65.2 20.8)" fill="#ffffff"/>
+                                <ellipse cx="38" cy="22" rx="1.8" ry="2.9" fill="#151217"/>
+                                <path d="M33.5 16 Q37 13.5 40 16" class="peanuts-ink" stroke-width="1.9" fill="none"/>
+                                <path d="M40.5 31.5 Q49 34.5 56.5 29" class="peanuts-ink" stroke-width="2.0" fill="none"/>
+                                <!-- Floppy black pear ear -->
+                                <path d="M25 27 C17 28, 11 39, 14 48 C17 55, 27 52, 29 41 C30 33, 28 28, 25 27 Z" fill="#151217"/>
+                                <!-- Mini red Santa hat -->
+                                <path d="M17 19 C17 5, 32 2, 38 14 Z" fill="#d62828" class="peanuts-ink" stroke-width="2.4"/>
+                                <path d="M15 20 Q27 11 39 15" stroke="#151217" stroke-width="7.8" stroke-linecap="round" fill="none"/>
+                                <path d="M15 20 Q27 11 39 15" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+                                <circle cx="15" cy="9.5" r="3.6" fill="#ffffff" class="peanuts-ink" stroke-width="2"/>
+                            </g>
+                        </g>
+                        <!-- Glossy curved glass reflection -->
+                        <ellipse cx="26" cy="54" rx="4.2" ry="2.4" transform="rotate(-40 26 54)" fill="rgba(255,255,255,0.42)"/>
+                    </svg>
+                </div>
+
+                <!-- Hanging Hallmark-style Woodstock Keepsake Bauble (Top Right) -->
+                <div class="snoopy-sway-right absolute top-0 right-2 sm:right-5 w-11 sm:w-14 z-10 pointer-events-none select-none" aria-hidden="true">
+                    <svg viewBox="0 0 80 128" class="w-full h-auto drop-shadow-[0_6px_12px_rgba(0,0,0,0.68)]" fill="none">
+                        <defs>
+                            <radialGradient id="baubleGreenGrad" cx="36%" cy="30%" r="70%">
+                                <stop offset="0%" stop-color="#34a068"/>
+                                <stop offset="56%" stop-color="#145334"/>
+                                <stop offset="100%" stop-color="#072115"/>
+                            </radialGradient>
+                            <clipPath id="clipWoodstockBauble">
+                                <circle cx="40" cy="74" r="18.8"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Golden string & cap -->
+                        <line x1="40" y1="0" x2="40" y2="38" stroke="#f1c453" stroke-width="1.6" stroke-opacity="0.9"/>
+                        <circle cx="40" cy="39" r="3.6" stroke="#ffe48f" stroke-width="1.4"/>
+                        <rect x="32.5" y="41.5" width="15" height="8" rx="2" fill="#e0b044" stroke="#151217" stroke-width="0.9"/>
+                        <!-- Deep forest emerald glass sphere -->
+                        <circle cx="40" cy="74" r="26.5" fill="url(#baubleGreenGrad)" stroke="rgba(255,228,143,0.72)" stroke-width="1.5"/>
+                        <!-- Warm ivory porcelain cameo frame -->
+                        <circle cx="40" cy="74" r="19.8" fill="#fffdf8" stroke="#f1c453" stroke-width="1.6"/>
+                        <!-- Authentic Charles Schulz Woodstock inside cameo -->
+                        <g clip-path="url(#clipWoodstockBauble)">
+                            <g transform="translate(21, 56) scale(1.18)">
+                                <path d="M11 22 L10 29 M8 29 L12.5 29 M14 22 L15 29 M13 29 L17.5 29" class="peanuts-ink" stroke-width="1.5" fill="none"/>
+                                <path d="M9 19 C7 15, 11 12, 16 14 C18 16, 17 22, 12 23 C9 23, 8 21, 9 19 Z" fill="#ffd60a" class="peanuts-ink" stroke-width="1.6"/>
+                                <path d="M10.5 16.5 Q13 18.5 11.2 21" class="peanuts-ink" stroke-width="1.2" fill="none"/>
+                                <path d="M12.5 8 L10 2 L14.5 5.5 L15 0.5 L18 5.2 L21 1.5 L19.8 6.5 C23 7.5, 22.8 14, 17 14.8 C12.2 15, 10 11.5, 12.5 8 Z" fill="#ffd60a" class="peanuts-ink" stroke-width="1.6"/>
+                                <path d="M21 9.4 L29.5 8.5 L21.5 12.2 Z" fill="#ffd60a" class="peanuts-ink" stroke-width="1.5"/>
+                                <path d="M21.5 10.6 L26.5 9.8" class="peanuts-ink" stroke-width="0.9"/>
+                                <ellipse cx="18.8" cy="9.2" rx="0.95" ry="1.45" fill="#151217"/>
+                                <!-- Little crimson scarf -->
+                                <path d="M10.5 13.8 Q14.5 16 18.2 13.8" stroke="#d62828" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+                                <path d="M12.5 15 L9.5 21" stroke="#d62828" stroke-width="2.0" stroke-linecap="round" fill="none"/>
+                            </g>
+                        </g>
+                        <!-- Glossy curved glass reflection -->
+                        <ellipse cx="26.5" cy="60" rx="4" ry="2.2" transform="rotate(-40 26.5 60)" fill="rgba(255,255,255,0.38)"/>
+                    </svg>
+                </div>
+
+                <!-- Corner Gold Flourish Ornaments -->
+                <svg class="corner-ornament top-2 left-2 text-gold/70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                    <path d="M4 36 C4 14, 14 4, 36 4" />
+                    <path d="M10 46 C10 22, 22 10, 46 10" stroke-opacity="0.5" />
+                    <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+                    <path d="M4 20 L16 20 M20 4 L20 16" stroke-opacity="0.45" />
+                </svg>
+                <svg class="corner-ornament top-2 right-2 text-gold/70 rotate-90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                    <path d="M4 36 C4 14, 14 4, 36 4" />
+                    <path d="M10 46 C10 22, 22 10, 46 10" stroke-opacity="0.5" />
+                    <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+                    <path d="M4 20 L16 20 M20 4 L20 16" stroke-opacity="0.45" />
+                </svg>
+                <svg class="corner-ornament bottom-2 right-2 text-gold/70 rotate-180" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                    <path d="M4 36 C4 14, 14 4, 36 4" />
+                    <path d="M10 46 C10 22, 22 10, 46 10" stroke-opacity="0.5" />
+                    <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+                    <path d="M4 20 L16 20 M20 4 L20 16" stroke-opacity="0.45" />
+                </svg>
+                <svg class="corner-ornament bottom-2 left-2 text-gold/70 -rotate-90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                    <path d="M4 36 C4 14, 14 4, 36 4" />
+                    <path d="M10 46 C10 22, 22 10, 46 10" stroke-opacity="0.5" />
+                    <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+                    <path d="M4 20 L16 20 M20 4 L20 16" stroke-opacity="0.45" />
+                </svg>
+
+                <!-- Letter Header -->
+                <header class="text-center mb-9 sm:mb-11">
+                    <div class="flex items-center justify-center gap-3 mb-4">
+                        <span class="gold-divider w-12 sm:w-16"></span>
+                        <svg class="w-5 h-5 text-gold-light drop-shadow-[0_0_8px_rgba(255,228,143,0.85)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 1l2.4 6.6L21 10l-6.6 2.4L12 19l-2.4-6.6L3 10l6.6-2.4L12 1z"/>
+                        </svg>
+                        <span class="gold-divider w-12 sm:w-16"></span>
+                    </div>
+
+                    <h2 class="font-display text-2xl sm:text-3xl md:text-[2.1rem] font-semibold text-gold-light tracking-wide drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]">
+                        Para vos, mi amor, Gretha ❤️
+                    </h2>
+                    <p class="mt-2 font-mono text-[11px] uppercase tracking-[0.28em] text-ivory/65">
+                        Carta de Navidad • 2026
+                    </p>
+                </header>
+
+                <!-- Exact Message Body (verbatim) -->
+                <div class="space-y-6 text-[15.5px] sm:text-[17px] leading-[1.88] text-ivory/95 font-serif">
+
+                    <p class="letter-paragraph font-display italic text-xl sm:text-2xl text-gold-light">
+                        Mi amor:
+                    </p>
+
+                    <p class="letter-paragraph drop-cap">
+                        Hay cosas que no necesitan ser perfectas para ser maravillosas, y creo que el amor es una de ellas. No puedo prometerte que todos nuestros días serán felices, que nunca tendremos diferencias o que siempre encontraremos las palabras correctas. Seguramente habrá días complicados, momentos de cansancio, desacuerdos y situaciones que nos pondrán a prueba. Pero sí quiero prometerte algo: mi intención es que nunca tengas que dudar de que quiero estar a tu lado y que voy a esforzarme por cuidar lo que estamos construyendo.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Hoy me hace mucha ilusión poder llamarte mi novia, poder decir que sos mi amor y saber que estamos comenzando una historia que deseo escribir con vos. No quiero que seamos una pareja que solamente disfrute de los momentos bonitos; quiero que seamos dos personas que aprendan a comprenderse, a escucharse, a apoyarse y a elegir estar juntas incluso cuando las circunstancias no sean sencillas.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Quiero que me permitás ser tu lugar seguro. Ese espacio en el que no tengas que fingir que todo está bien, donde puedas hablar de tus preocupaciones, mostrar tus debilidades, reírte sin motivos y también llorar si lo necesitás. Quiero que conmigo encontrés tranquilidad, confianza y comprensión. No quiero ser una carga más en tus días, sino alguien que te ayude a hacerlos un poquito más llevaderos. Y si alguna vez necesitás silencio, también quiero aprender a acompañarte sin exigirte explicaciones.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        No pretendo cambiar tu esencia, tus sueños ni tu manera de ser. Quiero conocerte cada día un poquito más, aprender de tus virtudes, comprender tus defectos y enamorarme también de esas pequeñas ocurrencias que te hacen ser vos. Quiero que tengamos libertad para crecer individualmente, pero también la voluntad de crecer juntos.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Y en esta Navidad quiero recordarte algo especial: más allá de los regalos, las luces, la comida y las celebraciones, lo verdaderamente valioso es poder compartir con la familia y con las personas que más queremos. Es tener cerca a quienes nos importan, agradecer por sus vidas y disfrutar de esos momentos sencillos que, con el tiempo, terminan convirtiéndose en nuestros recuerdos más preciados. Deseo que nunca nos olvidemos de ese valor, que sepamos cuidar a nuestras familias, disfrutar de Audrey y de quienes forman parte de nuestras vidas, y que Dios siempre sea el centro y la guía de todo lo que construyamos.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        También quiero que Dios esté presente en nuestra relación. Que nos dé sabiduría cuando no sepamos cómo actuar, paciencia cuando nos cueste entendernos y humildad para reconocer nuestros errores. Porque no quiero construir algo solamente bonito por fuera; quiero que sea algo con principios, respeto, confianza y un propósito.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        Gracias por llegar a mi vida, por permitirme conocerte de esta manera y por darme la oportunidad de compartir esta etapa con vos. No sé exactamente qué nos traerá el futuro, pero sí sé que quiero construirlo con amor, responsabilidad y muchas ganas de verte feliz.
+                    </p>
+
+                    <p class="letter-paragraph">
+                        No te prometo una historia sin dificultades; te prometo que quiero aprender a escribirla con vos. Que seamos el uno para el otro, que en los días buenos tengamos motivos para celebrar y que en los difíciles nunca olvidemos que estamos del mismo lado.
+                    </p>
+
+                    <p class="letter-paragraph text-gold-light/95">
+                        Feliz Navidad, mi amor. Que esta sea una de muchas Navidades en las que podamos mirar atrás, agradecer por lo vivido y sentirnos felices por todo lo que hemos construido juntos.
+                    </p>
+
+                    <p class="letter-paragraph font-medium text-ivory">
+                        Te quiero muchísimo, Gretha. Y si la vida me permite elegir una y otra vez con quién compartir mis días, quiero seguir eligiéndote a vos.
+                    </p>
+
+                    <!-- Signature Block -->
+                    <div class="letter-paragraph pt-6 text-right sm:text-center">
+                        <div class="gold-divider w-28 mx-auto mb-5"></div>
+                        <p class="font-serif italic text-ivory/90 text-lg mb-2">
+                            Con todo mi cariño. ❤️
+                        </p>
+                        <p class="font-script text-4xl sm:text-5xl text-gold-light drop-shadow-[0_0_16px_rgba(241,196,83,0.45)]">
+                            Brandon Medrano.
+                        </p>
+
+                        <!-- Interactive Celebration Buttons -->
+                        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                            <button id="loveBtn" type="button"
+                                class="love-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-ivory font-sans text-sm font-medium tracking-wide cursor-pointer">
+                                <span>Me encantas</span>
+                                <span aria-hidden="true">💛</span>
+                            </button>
+                            <button id="replaySparksBtn" type="button"
+                                class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/5 border border-gold/40 text-gold-light font-sans text-sm font-medium hover:bg-gold/15 hover:border-gold transition-all duration-300 cursor-pointer">
+                                <span aria-hidden="true">✨</span>
+                                <span>Ver chispas y flor</span>
+                            </button>
+                        </div>
+
+                        <!-- Hidden Romantic Note Revealed When Pressing "Me encantas" -->
+                        <div id="finalLoveNote" class="text-center">
+                            <p class="inline-block px-5 py-3 rounded-2xl bg-burgundy/40 border border-gold/35 font-serif italic text-sm sm:text-base text-gold-light leading-relaxed shadow-lg">
+                                Gracias por ser mi persona favorita en esta Navidad y en cada día que viene. Te amo muchísimo, Gretha. 🐾✨
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Vintage Snoopy Christmas Keepsake Gallery (Images 1 & 3 from user) -->
+                <div class="mt-10 pt-4">
+                    <div class="flex items-center justify-center gap-3 mb-5">
+                        <span class="gold-divider w-10 sm:w-14"></span>
+                        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-gold-light/70">
+                            Postales de nuestra Navidad
+                        </span>
+                        <span class="gold-divider w-10 sm:w-14"></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                        <!-- Image 1 (1001088224.jpg): Midnight NYC skyline, Christmas tree & smiling Snoopy -->
+                        <figure class="snoopy-keepsake-card sm:col-span-5 mx-auto w-full max-w-[240px] sm:max-w-none bg-[#0b1523]/90 border border-gold/45 p-2 pb-3 rounded-2xl shadow-2xl sm:-rotate-2">
+                            <div class="w-full aspect-square rounded-xl overflow-hidden bg-[#123d66]">
+                                <img src="1001088224.jpg"
+                                     alt="Snoopy sonriendo con gorro de Navidad frente al árbol iluminado"
+                                     class="hidden w-full h-full object-cover"
+                                     onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.classList.add('hidden');"
+                                     onerror="this.remove();" />
+                                <svg viewBox="0 0 300 300" class="w-full h-full block" role="img" aria-label="Snoopy sonriendo con gorro de Navidad frente al árbol iluminado">
+                                    <use href="#art-snoopy-nyc"/>
+                                </svg>
+                            </div>
+                            <figcaption class="mt-2.5 text-center font-script text-xl text-gold-light leading-none">
+                                Feliz Navidad, mi amor
+                            </figcaption>
+                        </figure>
+
+                        <!-- Image 3 (1001088223.jpg): Classic Charles M. Schulz card — Woodstock, tiny tree & Snoopy -->
+                        <figure class="snoopy-keepsake-card sm:col-span-7 mx-auto w-full max-w-[330px] sm:max-w-none bg-[#f9f5ed] border border-gold/65 p-2.5 pb-3.5 rounded-2xl shadow-2xl sm:rotate-1">
+                            <div class="w-full aspect-[6/5] rounded-xl overflow-hidden bg-[#f9f5ed] border border-[#141414]/10">
+                                <img src="1001088223.jpg"
+                                     alt="Ilustración clásica de Charles Schulz: Woodstock, arbolito de Navidad y Snoopy"
+                                     class="hidden w-full h-full object-cover"
+                                     onload="this.classList.remove('hidden'); if (this.nextElementSibling) this.nextElementSibling.classList.add('hidden');"
+                                     onerror="this.remove();" />
+                                <svg viewBox="0 0 360 300" class="w-full h-full block" role="img" aria-label="Ilustración clásica de Charles Schulz: Woodstock, arbolito de Navidad y Snoopy">
+                                    <use href="#art-snoopy-schulz"/>
+                                </svg>
+                            </div>
+                            <figcaption class="mt-2.5 text-center font-serif italic text-xs sm:text-[13px] text-[#3b2f2f]">
+                                “Los momentos sencillos terminan siendo los más preciados.” ✨
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <!-- Footer Detail -->
+                <footer class="mt-4 pt-4 text-center">
+                    <p class="text-xs sm:text-sm tracking-[0.22em] uppercase text-gold-light/75 font-mono drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                        Navidad 2026 • Santa Cruz, Bolivia
+                    </p>
+                </footer>
+
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Main Interactive Script -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* =========================================================
+               1. 3D Particle Christmas Tree (kinet.wave style),
+                  Gifts, Spiral Garlands, Word-Snow & Twin Sparks ->
+                  Luminous Flower Bloom -> Embers Burst
+               ========================================================= */
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            if (!canvas || !ctx) return;
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let dpr = 1;
+
+            // Ambient snow/ember particles & poetic monospace words
+            let particles = [];
+            let wordFlakes = [];
+            // 3D Christmas tree geometry arrays
+            let treeModels = [];
+            let burstSparks = [];
+            let flowerParticles = [];
+            let twinSparks = null;
+
+            // Animation & layout state
+            let letterOpened = false;
+            let fullTreeMode = false;
+            let autoIntroProgress = 0;
+            let displayBuild = 0.90; // Tree softly illuminated behind opening cover
+            let rotAngle = 0;
+            let pulseTime = 0;
+            let isDesktopLayout = window.innerWidth >= 1024;
+            let currentCenterX = window.innerWidth / 2;
+            let currentBaseY = window.innerHeight * 0.80;
+            let currentScale = 0.8;
+
+            const H_MODEL = 450;
+            const TREE_MAX_RADIUS = 178;
+
+            const poeticWords = [
+                'wish', 'gold', 'snow', 'amor', 'paz', 'fe', 'luz',
+                'gretha', 'brandon', 'audrey', 'dios', 'familia',
+                'siempre', 'navidad', 'hogar', '2026', 'confianza', 'juntos', 'snoopy'
+            ];
+
+            /**
+             * Computes target screen center, base Y coordinate, and uniform scale
+             * for the 3D tree depending on whether the cover or reading layout is active.
+             */
+            function getTargetTreeTransform() {
+                isDesktopLayout = width >= 1024;
+                if (!letterOpened) {
+                    return {
+                        cx: width * 0.5,
+                        by: height * 0.80,
+                        scale: Math.min(height * 0.00116, width * 0.00192)
+                    };
+                }
+                if (isDesktopLayout) {
+                    return {
+                        cx: width * 0.245,
+                        by: height * 0.76,
+                        scale: Math.min(height * 0.00108, width * 0.00072)
+                    };
+                }
+                return {
+                    cx: width * 0.5,
+                    by: height * 0.78,
+                    scale: Math.min(height * 0.00120, width * 0.00205)
+                };
+            }
+
+            /**
+             * Resizes the canvas to match container dimensions with HiDPI crispness.
+             */
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const t = getTargetTreeTransform();
+                currentCenterX = t.cx;
+                currentBaseY = t.by;
+                currentScale = t.scale;
+            }
+
+            /**
+             * Appends a rotated 3D gift box with glowing ribbons and a top bow to treeModels.
+             */
+            function addGiftBox(cx, cz, w, h, d, yaw, boxColors, ribbonColor, revealStart) {
+                const cosY = Math.cos(yaw);
+                const sinY = Math.sin(yaw);
+                const count = 82;
+
+                function pushBoxPoint(lx, ly, lz, color, size, isRibbon, isEdge) {
+                    const rx = lx * cosY - lz * sinY + cx;
+                    const rz = lx * sinY + lz * cosY + cz;
+                    treeModels.push({
+                        x: rx,
+                        y: ly,
+                        z: rz,
+                        r: size,
+                        color: color,
+                        type: isRibbon ? 'giftRibbon' : 'gift',
+                        glow: isRibbon || isEdge,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.04 + 0.02,
+                        revealAt: revealStart + Math.random() * 0.14
+                    });
+                }
+
+                for (let i = 0; i < count; i++) {
+                    const face = Math.floor(Math.random() * 5);
+                    let lx = 0, ly = 0, lz = 0;
+                    const u = Math.random() - 0.5;
+                    const v = Math.random() - 0.5;
+
+                    if (face === 0) { lx = u * w; ly = (v + 0.5) * h; lz = d * 0.5; }
+                    else if (face === 1) { lx = u * w; ly = (v + 0.5) * h; lz = -d * 0.5; }
+                    else if (face === 2) { lx = w * 0.5; ly = (v + 0.5) * h; lz = u * d; }
+                    else if (face === 3) { lx = -w * 0.5; ly = (v + 0.5) * h; lz = u * d; }
+                    else { lx = u * w; ly = h; lz = v * d; }
+
+                    const isRibbon = (Math.abs(lx) < w * 0.13) || (Math.abs(lz) < d * 0.13);
+                    const isEdge = (Math.abs(Math.abs(lx) - w * 0.5) < w * 0.07) || (Math.abs(Math.abs(lz) - d * 0.5) < d * 0.07);
+                    const color = isRibbon ? ribbonColor : boxColors[Math.floor(Math.random() * boxColors.length)];
+                    pushBoxPoint(lx, ly, lz, color, isRibbon ? 1.8 : 1.5, isRibbon, isEdge);
+                }
+
+                // Luminous gift bow loops on top
+                for (let i = 0; i < 16; i++) {
+                    const ang = (i / 16) * Math.PI * 2;
+                    const loopSide = i % 2 === 0 ? 1 : -1;
+                    const bx = loopSide * (w * 0.16) * Math.abs(Math.cos(ang));
+                    const by = h + 6 + Math.sin(ang) * 7;
+                    const bz = (Math.random() - 0.5) * 6;
+                    pushBoxPoint(bx, Math.max(h + 1, by), bz, ribbonColor, 1.9, true, true);
+                }
+            }
+
+            /**
+             * Generates the complete 3D point cloud of the Christmas tree:
+             * snowy base pool, trunk, 4 gift boxes, 9 scalloped pine layers,
+             * dual spiral garlands, fairy lights, and glossy ornament baubles.
+             */
+            function buildChristmasTreeModel() {
+                treeModels = [];
+                const isCompact = window.innerWidth < 640;
+
+                // 1. Snowy reflective ground pool
+                const groundCount = isCompact ? 115 : 175;
+                for (let i = 0; i < groundCount; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = Math.pow(Math.random(), 0.65) * 205;
+                    const gx = Math.cos(angle) * dist;
+                    const gz = Math.sin(angle) * dist;
+                    const cRnd = Math.random();
+                    let color = 'rgba(226, 232, 240,';
+                    if (cRnd < 0.22) color = 'rgba(255, 228, 143,';
+                    else if (cRnd < 0.30) color = 'rgba(255, 95, 109,';
+                    treeModels.push({
+                        x: gx,
+                        y: (Math.random() - 0.5) * 3,
+                        z: gz,
+                        r: Math.random() * 1.4 + 0.7,
+                        color: color,
+                        type: 'ground',
+                        glow: cRnd < 0.2,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.03 + 0.015,
+                        revealAt: (dist / 205) * 0.16
+                    });
+                }
+
+                // 2. Warm trunk base
+                for (let i = 0; i < 38; i++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const rad = Math.random() * 16;
+                    const ty = Math.random() * 44;
+                    treeModels.push({
+                        x: Math.cos(ang) * rad,
+                        y: ty,
+                        z: Math.sin(ang) * rad,
+                        r: 1.5,
+                        color: 'rgba(138, 86, 48,',
+                        type: 'trunk',
+                        glow: false,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.01,
+                        revealAt: 0.04 + (ty / 44) * 0.1
+                    });
+                }
+
+                // 3. Four glowing wrapped gift boxes
+                addGiftBox(-56, 46, 56, 46, 52, 0.38, ['rgba(198,32,54,', 'rgba(235,62,74,'], 'rgba(255,215,102,', 0.05);
+                addGiftBox(58, 52, 54, 42, 48, -0.32, ['rgba(37,99,235,', 'rgba(59,130,246,'], 'rgba(254,240,138,', 0.09);
+                addGiftBox(-18, -58, 48, 38, 48, 0.15, ['rgba(20,125,75,', 'rgba(34,155,95,'], 'rgba(251,113,133,', 0.12);
+                addGiftBox(6, 78, 36, 30, 34, 0.65, ['rgba(190,48,96,', 'rgba(225,85,120,'], 'rgba(255,228,143,', 0.15);
+
+                // 4. Layered scalloped pine boughs with frosty white snow tips
+                const tiers = 9;
+                const needlesPerTier = isCompact ? 76 : 112;
+                for (let k = 0; k < tiers; k++) {
+                    const tierFrac = k / (tiers - 1);
+                    const tierBaseY = 48 + tierFrac * 365;
+                    const tierHeight = 68 - tierFrac * 24;
+                    const tierMaxR = (1 - tierFrac * 0.87) * TREE_MAX_RADIUS;
+                    const boughCount = Math.max(5, 11 - Math.floor(tierFrac * 5));
+
+                    for (let i = 0; i < needlesPerTier; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const radialFrac = Math.pow(Math.random(), 0.52);
+                        const scallop = 0.78 + 0.25 * Math.pow(Math.abs(Math.cos(angle * boughCount * 0.5)), 0.75);
+                        const radius = radialFrac * tierMaxR * scallop;
+                        const droop = Math.pow(radialFrac, 1.35) * (24 - tierFrac * 12);
+                        const yLocal = (1 - radialFrac) * tierHeight - droop + (Math.random() - 0.5) * 8;
+                        const py = Math.min(H_MODEL - 8, tierBaseY + yLocal);
+                        const tHeight = Math.max(0, Math.min(1, py / H_MODEL));
+
+                        let color = 'rgba(20, 96, 54,';
+                        let size = Math.random() * 1.3 + 0.85;
+                        let glow = false;
+
+                        if (radialFrac > 0.84 && Math.random() < 0.65) {
+                            color = Math.random() < 0.55 ? 'rgba(232, 248, 240,' : 'rgba(176, 232, 198,';
+                            size = Math.random() * 1.45 + 0.9;
+                            glow = Math.random() < 0.25;
+                        } else if (radialFrac > 0.58) {
+                            color = 'rgba(38, 138, 76,';
+                        } else if (radialFrac < 0.35) {
+                            color = 'rgba(10, 52, 30,';
+                        }
+
+                        treeModels.push({
+                            x: Math.cos(angle) * radius,
+                            y: py,
+                            z: Math.sin(angle) * radius,
+                            r: size,
+                            color: color,
+                            type: 'pine',
+                            glow: glow,
+                            phase: Math.random() * Math.PI * 2,
+                            speed: Math.random() * 0.025 + 0.01,
+                            revealAt: 0.11 + tHeight * 0.68 + (Math.random() - 0.5) * 0.06
+                        });
+                    }
+                }
+
+                // 5. Sweeping gold & crimson spiral ribbon garlands
+                const garlandSteps = isCompact ? 130 : 185;
+                for (let i = 0; i < garlandSteps; i++) {
+                    const t = i / (garlandSteps - 1);
+                    const y = 42 + t * 384;
+                    const rBase = (1 - t * 0.91) * (TREE_MAX_RADIUS * 0.98) + 4;
+                    const angleGold = t * Math.PI * 10.6;
+                    const angleRed = angleGold + Math.PI;
+
+                    treeModels.push({
+                        x: Math.cos(angleGold) * rBase,
+                        y: y + Math.sin(angleGold * 3) * 2.5,
+                        z: Math.sin(angleGold) * rBase,
+                        r: 1.8 + Math.random() * 0.5,
+                        color: Math.random() < 0.5 ? 'rgba(255, 224, 122,' : 'rgba(241, 196, 83,',
+                        type: 'garland',
+                        glow: true,
+                        phase: t * 14,
+                        speed: 0.045,
+                        revealAt: 0.16 + t * 0.66
+                    });
+
+                    treeModels.push({
+                        x: Math.cos(angleRed) * rBase,
+                        y: y + Math.cos(angleRed * 3) * 2.5,
+                        z: Math.sin(angleRed) * rBase,
+                        r: 1.9 + Math.random() * 0.4,
+                        color: Math.random() < 0.5 ? 'rgba(229, 45, 70,' : 'rgba(255, 92, 92,',
+                        type: 'garland',
+                        glow: true,
+                        phase: t * 14 + 2,
+                        speed: 0.042,
+                        revealAt: 0.18 + t * 0.66
+                    });
+                }
+
+                // 6. Warm pulsing fairy lights
+                const lightCount = isCompact ? 64 : 92;
+                for (let i = 0; i < lightCount; i++) {
+                    const t = Math.pow(Math.random(), 0.85);
+                    const y = 52 + t * 372;
+                    const r = (1 - t * 0.90) * TREE_MAX_RADIUS * (0.76 + Math.random() * 0.27);
+                    const angle = Math.random() * Math.PI * 2;
+                    const palette = [
+                        'rgba(255, 238, 170,',
+                        'rgba(255, 200, 92,',
+                        'rgba(255, 118, 92,',
+                        'rgba(255, 255, 255,'
+                    ];
+                    treeModels.push({
+                        x: Math.cos(angle) * r,
+                        y: y,
+                        z: Math.sin(angle) * r,
+                        r: Math.random() * 1.4 + 2.0,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        type: 'bulb',
+                        glow: true,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 0.07 + 0.03,
+                        revealAt: 0.20 + t * 0.68
+                    });
+                }
+
+                // 7. Glossy ornament baubles
+                const baubleColors = [
+                    { main: '#e63946', halo: 'rgba(255, 77, 109,' },
+                    { main: '#ffd166', halo: 'rgba(255, 224, 130,' },
+                    { main: '#f1f5f9', halo: 'rgba(226, 232, 240,' },
+                    { main: '#f43f5e', halo: 'rgba(251, 113, 133,' }
+                ];
+                const baubleCount = isCompact ? 18 : 26;
+                for (let i = 0; i < baubleCount; i++) {
+                    const t = 0.06 + (i / baubleCount) * 0.78;
+                    const y = 55 + t * 355;
+                    const angle = i * 2.39996;
+                    const r = (1 - t * 0.89) * (TREE_MAX_RADIUS * 0.94);
+                    const style = baubleColors[i % baubleColors.length];
+                    // Mix charming miniature Snoopy & Woodstock ornaments onto the 3D tree
+                    let ornamentKind = 'classic';
+                    if (i % 5 === 1) ornamentKind = 'snoopy';
+                    else if (i % 5 === 3) ornamentKind = 'woodstock';
+                    treeModels.push({
+                        x: Math.cos(angle) * r,
+                        y: y,
+                        z: Math.sin(angle) * r,
+                        r: ornamentKind === 'classic' ? (5.2 - t * 1.6) : (6.8 - t * 1.5),
+                        mainColor: style.main,
+                        color: style.halo,
+                        ornamentKind: ornamentKind,
+                        type: 'bauble',
+                        glow: true,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: 0.03,
+                        revealAt: 0.22 + t * 0.66
+                    });
+                }
+            }
+
+            /**
+             * Populates ambient floating sparks/snow and drifting monospace words.
+             */
+            function createParticles() {
+                particles = [];
+                const count = Math.min(Math.floor(window.innerWidth / 11), 115);
+                const palette = [
+                    'rgba(255, 228, 143,',
+                    'rgba(241, 196, 83,',
+                    'rgba(255, 107, 74,',
+                    'rgba(214, 51, 132,',
+                    'rgba(255, 255, 255,'
+                ];
+
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 1.9 + 0.6,
+                        speedY: Math.random() * 0.55 + 0.16,
+                        speedX: (Math.random() - 0.5) * 0.28,
+                        opacity: Math.random() * 0.55 + 0.2,
+                        color: palette[Math.floor(Math.random() * palette.length)],
+                        twinkleSpeed: Math.random() * 0.025 + 0.01,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                wordFlakes = [];
+                const wfCount = window.innerWidth < 640 ? 13 : 20;
+                for (let i = 0; i < wfCount; i++) {
+                    wordFlakes.push({
+                        text: poeticWords[i % poeticWords.length],
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        speedY: Math.random() * 0.26 + 0.11,
+                        speedX: (Math.random() - 0.5) * 0.14,
+                        opacity: Math.random() * 0.18 + 0.10,
+                        size: Math.random() * 2 + 9.5,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+
+                buildChristmasTreeModel();
+            }
+
+            /**
+             * Spawns a luminous glowing lily-like petal burst inspired by the first video
+             * ("Two sparks meet, and for a few seconds there are flowers. Then it burns back down").
+             */
+            function spawnLuminousFlowerBloom(cx, cy) {
+                flowerParticles = [];
+                const petals = 6;
+                const scale = Math.min(width, height) * (isDesktopLayout ? 0.14 : 0.22);
+
+                for (let p = 0; p < petals; p++) {
+                    const baseAngle = (p / petals) * Math.PI * 2 - Math.PI / 2;
+                    for (let i = 0; i < 48; i++) {
+                        const t = Math.random();
+                        const widthFactor = Math.sin(t * Math.PI) * 0.26;
+                        const side = (Math.random() - 0.5) * 2 * widthFactor;
+                        const radial = t * scale;
+                        const lx = Math.cos(baseAngle) * radial - Math.sin(baseAngle) * (side * scale);
+                        const ly = Math.sin(baseAngle) * radial + Math.cos(baseAngle) * (side * scale);
+                        const isEdge = Math.abs(side) > widthFactor * 0.65 || t > 0.88;
+
+                        let color = 'rgba(225, 65, 60,';
+                        if (isEdge) color = 'rgba(255, 224, 118,';
+                        else if (t < 0.35) color = 'rgba(255, 196, 82,';
+                        else if (p % 2 === 0 && Math.random() < 0.35) color = 'rgba(218, 48, 128,';
+
+                        flowerParticles.push({
+                            cx: cx,
+                            cy: cy,
+                            tx: lx,
+                            ty: ly,
+                            x: cx,
+                            y: cy,
+                            vx: (Math.random() - 0.5) * 1.4,
+                            vy: -Math.random() * 1.8 - 0.5,
+                            r: isEdge ? 2.1 : 1.7,
+                            color: color,
+                            age: 0,
+                            bloomEnd: 65,
+                            burnEnd: 175 + Math.floor(Math.random() * 40),
+                            phase: Math.random() * Math.PI * 2
+                        });
+                    }
+                }
+
+                // Glowing golden stamen center points
+                for (let s = 0; s < 30; s++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const rad = Math.random() * scale * 0.18;
+                    flowerParticles.push({
+                        cx: cx,
+                        cy: cy,
+                        tx: Math.cos(ang) * rad,
+                        ty: Math.sin(ang) * rad,
+                        x: cx,
+                        y: cy,
+                        vx: (Math.random() - 0.5) * 0.9,
+                        vy: -Math.random() * 2.2 - 0.6,
+                        r: 2.3,
+                        color: 'rgba(255, 245, 196,',
+                        age: 0,
+                        bloomEnd: 65,
+                        burnEnd: 165 + Math.floor(Math.random() * 35),
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+
+            /**
+             * Launches two swirling sparks (gold + magenta) that collide at the tree heart
+             * and bloom momentarily into luminous lily petals before dispersing into embers.
+             */
+            function launchTwinSparks() {
+                const target = getTargetTreeTransform();
+                twinSparks = {
+                    t: 0,
+                    duration: 85,
+                    targetX: target.cx,
+                    targetY: target.by - H_MODEL * 0.46 * target.scale,
+                    trailA: [],
+                    trailB: [],
+                    burstDone: false
+                };
+            }
+
+            /**
+             * Spawns a small radial spark burst at screen coordinates (cx, cy).
+             */
+            function spawnSparkBurst(cx, cy, count, colors) {
+                for (let i = 0; i < count; i++) {
+                    const ang = Math.random() * Math.PI * 2;
+                    const spd = Math.random() * 3.8 + 0.8;
+                    burstSparks.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 0.6,
+                        r: Math.random() * 2.2 + 0.8,
+                        alpha: 1,
+                        decay: Math.random() * 0.02 + 0.012,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+            }
+
+            /**
+             * Draws the glowing 5-pointed Bethlehem star topper with cross-diffraction rays.
+             */
+            function drawStarTopper(sx, sy, scale, visibility) {
+                if (visibility <= 0.02) return;
+                const pulse = 0.88 + 0.16 * Math.sin(pulseTime * 3.1);
+                const radiusOuter = 24 * scale * (0.45 + 0.55 * visibility) * pulse;
+                const radiusInner = radiusOuter * 0.42;
+
+                ctx.save();
+                ctx.translate(sx, sy);
+
+                const haloR = radiusOuter * 3.6;
+                const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, haloR);
+                grad.addColorStop(0, 'rgba(255, 250, 220, ' + (0.88 * visibility) + ')');
+                grad.addColorStop(0.22, 'rgba(255, 214, 102, ' + (0.42 * visibility) + ')');
+                grad.addColorStop(0.55, 'rgba(255, 130, 68, ' + (0.12 * visibility) + ')');
+                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(255, 244, 196, ' + (0.55 * visibility) + ')';
+                ctx.lineWidth = Math.max(0.8, 1.3 * scale);
+                const rayLen = radiusOuter * 2.4;
+                ctx.beginPath();
+                ctx.moveTo(-rayLen, 0);
+                ctx.lineTo(rayLen, 0);
+                ctx.moveTo(0, -rayLen * 1.15);
+                ctx.lineTo(0, rayLen * 1.15);
+                ctx.stroke();
+
+                ctx.beginPath();
+                for (let i = 0; i < 10; i++) {
+                    const r = i % 2 === 0 ? radiusOuter : radiusInner;
+                    const ang = (i * Math.PI) / 5 - Math.PI / 2;
+                    const px = Math.cos(ang) * r;
+                    const py = Math.sin(ang) * r;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.fillStyle = 'rgba(255, 242, 182, ' + (0.95 * visibility) + ')';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(0, 0, radiusInner * 0.65, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, ' + (0.98 * visibility) + ')';
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // HUD elements synced with tree growth and reading progress
+            const treeProgressText = document.getElementById('treeProgressText');
+            const treeProgressBar = document.getElementById('treeProgressBar');
+            const treeStageHint = document.getElementById('treeStageHint');
+            let revealedCount = 0;
+            const totalParagraphsRef = function () {
+                return document.querySelectorAll('.letter-paragraph').length || 1;
+            };
+
+            function computeTargetBuild() {
+                if (!letterOpened) return 0.90;
+                if (fullTreeMode) return 1.0;
+
+                const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const scrollFrac = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+                const paraFrac = Math.min(1, revealedCount / totalParagraphsRef());
+                const readingFrac = Math.max(scrollFrac, paraFrac);
+
+                return Math.min(1.0, Math.max(autoIntroProgress, 0.36 + 0.64 * readingFrac));
+            }
+
+            /**
+             * Main animation loop rendering word-snow, depth-sorted 3D Christmas tree,
+             * Bethlehem star, twin sparks, luminous flower bloom, and ambient embers.
+             */
+            function animateSnow() {
+                pulseTime += 0.016;
+                rotAngle += 0.0046;
+
+                ctx.clearRect(0, 0, width, height);
+
+                const targetTransform = getTargetTreeTransform();
+                currentCenterX += (targetTransform.cx - currentCenterX) * 0.06;
+                currentBaseY += (targetTransform.by - currentBaseY) * 0.06;
+                currentScale += (targetTransform.scale - currentScale) * 0.06;
+
+                if (letterOpened && autoIntroProgress < 0.58) {
+                    autoIntroProgress = Math.min(0.58, autoIntroProgress + 0.0048);
+                }
+
+                const targetBuild = computeTargetBuild();
+                displayBuild += (targetBuild - displayBuild) * 0.055;
+
+                if (letterOpened) {
+                    const pct = Math.min(100, Math.round(displayBuild * 100));
+                    if (treeProgressText) treeProgressText.textContent = pct + '%';
+                    if (treeProgressBar) treeProgressBar.style.width = pct + '%';
+                    if (treeStageHint) {
+                        treeStageHint.textContent = pct >= 96
+                            ? 'Nuestro árbol está completamente iluminado ✨'
+                            : 'Deslizá las palabras para iluminar el árbol';
+                    }
+                }
+
+                // 1. Drifting monospace poetic words ("wish", "gold", "amor", etc.)
+                ctx.font = '10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+                for (let i = 0; i < wordFlakes.length; i++) {
+                    const wf = wordFlakes[i];
+                    wf.y += wf.speedY;
+                    wf.x += wf.speedX + Math.sin(wf.phase + pulseTime) * 0.12;
+                    if (wf.y > height + 20) {
+                        wf.y = -20;
+                        wf.x = Math.random() * width;
+                    }
+                    if (wf.x > width + 40) wf.x = -30;
+                    if (wf.x < -40) wf.x = width + 30;
+                    const alpha = wf.opacity * (0.6 + 0.4 * Math.sin(wf.phase + pulseTime * 1.4));
+                    ctx.fillStyle = 'rgba(255, 240, 210, ' + alpha + ')';
+                    ctx.fillText(wf.text, wf.x, wf.y);
+                }
+
+                // 2. Project & depth-sort 3D Christmas tree particles
+                const cosA = Math.cos(rotAngle);
+                const sinA = Math.sin(rotAngle);
+                const fov = 640;
+                const projected = [];
+
+                for (let i = 0; i < treeModels.length; i++) {
+                    const pt = treeModels[i];
+                    const appearSpan = 0.08;
+                    const localAlpha = Math.max(0, Math.min(1, (displayBuild - pt.revealAt) / appearSpan));
+                    if (localAlpha <= 0.01) continue;
+
+                    const rx = pt.x * cosA - pt.z * sinA;
+                    const rz = pt.x * sinA + pt.z * cosA;
+                    const zCam = rz + 560;
+                    if (zCam < 40) continue;
+
+                    const pScale = (fov / zCam) * currentScale;
+                    const sx = currentCenterX + rx * pScale;
+                    const sy = currentBaseY - pt.y * pScale;
+
+                    projected.push({
+                        pt: pt,
+                        sx: sx,
+                        sy: sy,
+                        rz: rz,
+                        pScale: pScale,
+                        localAlpha: localAlpha
+                    });
+                }
+
+                projected.sort(function (a, b) {
+                    return b.rz - a.rz;
+                });
+
+                // Soft radial halo behind tree center
+                const ambientR = 235 * currentScale;
+                const treeGlow = ctx.createRadialGradient(
+                    currentCenterX, currentBaseY - 170 * currentScale, 15,
+                    currentCenterX, currentBaseY - 170 * currentScale, ambientR
+                );
+                treeGlow.addColorStop(0, 'rgba(255, 196, 88, ' + (0.10 * displayBuild) + ')');
+                treeGlow.addColorStop(0.55, 'rgba(26, 98, 56, ' + (0.06 * displayBuild) + ')');
+                treeGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = treeGlow;
+                ctx.beginPath();
+                ctx.arc(currentCenterX, currentBaseY - 170 * currentScale, ambientR, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Draw sorted tree elements
+                const coverDim = letterOpened ? 1.0 : 0.72;
+                for (let i = 0; i < projected.length; i++) {
+                    const item = projected[i];
+                    const pt = item.pt;
+                    pt.phase += pt.speed;
+                    const twinkle = 0.65 + 0.35 * Math.sin(pt.phase);
+                    const depthFade = Math.max(0.42, Math.min(1.0, 1.0 - (item.rz + 200) / 860));
+                    const alpha = item.localAlpha * twinkle * depthFade * coverDim;
+                    const radius = Math.max(0.55, pt.r * item.pScale);
+
+                    if (pt.type === 'bauble') {
+                        ctx.beginPath();
+                        ctx.arc(item.sx, item.sy, radius * 2.1, 0, Math.PI * 2);
+                        ctx.fillStyle = pt.color + ' ' + (0.22 * alpha) + ')';
+                        ctx.fill();
+
+                        if (pt.ornamentKind === 'snoopy') {
+                            // Classic Hallmark keepsake porcelain ornament with black-ink Snoopy profile
+                            ctx.save();
+                            ctx.translate(item.sx, item.sy);
+                            ctx.globalAlpha = Math.min(1, alpha * 1.15);
+
+                            // Gold cap loop at top of ornament
+                            ctx.fillStyle = '#e0b044';
+                            ctx.fillRect(-radius * 0.25, -radius * 1.32, radius * 0.5, radius * 0.28);
+
+                            // Glossy warm-white porcelain disc with crimson-gold rim
+                            ctx.fillStyle = '#fffdf8';
+                            ctx.strokeStyle = '#d62828';
+                            ctx.lineWidth = Math.max(1.1, radius * 0.16);
+                            ctx.beginPath();
+                            ctx.arc(0, 0, radius * 1.08, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.stroke();
+
+                            // Crisp black-ink classic Snoopy profile silhouette
+                            ctx.scale(radius * 0.032, radius * 0.032);
+                            ctx.translate(-39, -27);
+                            ctx.strokeStyle = '#151217';
+                            ctx.lineWidth = 2.6;
+                            ctx.lineJoin = 'round';
+                            ctx.lineCap = 'round';
+
+                            // Collar hint
+                            ctx.fillStyle = '#d62828';
+                            ctx.beginPath();
+                            ctx.moveTo(27, 42);
+                            ctx.lineTo(40, 42);
+                            ctx.lineTo(39, 48);
+                            ctx.lineTo(27, 48);
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+
+                            // Authentic Snoopy profile head curve
+                            ctx.fillStyle = '#ffffff';
+                            ctx.beginPath();
+                            ctx.moveTo(26, 42);
+                            ctx.bezierCurveTo(18, 39, 15, 31, 16, 22);
+                            ctx.bezierCurveTo(17, 15, 24, 11, 31, 13);
+                            ctx.bezierCurveTo(35, 14, 38, 17, 42, 17);
+                            ctx.bezierCurveTo(49, 17, 57, 16, 63, 17.5);
+                            ctx.bezierCurveTo(68, 19, 70, 25, 66, 30);
+                            ctx.bezierCurveTo(63, 34, 56, 35, 48, 35);
+                            ctx.bezierCurveTo(45, 38, 42, 41, 40, 42);
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+
+                            // Black oval nose, vertical eye dot & smile
+                            ctx.fillStyle = '#151217';
+                            ctx.beginPath();
+                            ctx.ellipse(67, 22.5, 5.4, 4.2, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.beginPath();
+                            ctx.ellipse(38, 22, 1.8, 2.9, 0, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.beginPath();
+                            ctx.moveTo(41, 31.5);
+                            ctx.quadraticCurveTo(49, 34.5, 56, 29);
+                            ctx.stroke();
+
+                            // Iconic black pear-shaped ear
+                            ctx.beginPath();
+                            ctx.moveTo(25, 27);
+                            ctx.bezierCurveTo(17, 28, 11, 39, 14, 48);
+                            ctx.bezierCurveTo(17, 55, 27, 52, 29, 41);
+                            ctx.bezierCurveTo(30, 33, 28, 28, 25, 27);
+                            ctx.fill();
+
+                            ctx.restore();
+                            ctx.globalAlpha = 1;
+                        } else if (pt.ornamentKind === 'woodstock') {
+                            // Classic Hallmark keepsake porcelain ornament with black-ink Woodstock
+                            ctx.save();
+                            ctx.translate(item.sx, item.sy);
+                            ctx.globalAlpha = Math.min(1, alpha * 1.15);
+
+                            // Gold cap loop at top of ornament
+                            ctx.fillStyle = '#e0b044';
+                            ctx.fillRect(-radius * 0.25, -radius * 1.32, radius * 0.5, radius * 0.28);
+
+                            // Glossy warm-white porcelain disc with emerald-gold rim
+                            ctx.fillStyle = '#fffdf8';
+                            ctx.strokeStyle = '#1d7a4c';
+                            ctx.lineWidth = Math.max(1.1, radius * 0.16);
+                            ctx.beginPath();
+                            ctx.arc(0, 0, radius * 1.08, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.stroke();
+
+                            // Crisp black-ink classic Woodstock silhouette
+                            ctx.scale(radius * 0.068, radius * 0.068);
+                            ctx.translate(-16.5, -13.5);
+                            ctx.strokeStyle = '#151217';
+                            ctx.lineWidth = 1.65;
+                            ctx.lineJoin = 'round';
+                            ctx.lineCap = 'round';
+
+                            ctx.fillStyle = '#ffd60a';
+                            ctx.beginPath();
+                            ctx.moveTo(9, 19);
+                            ctx.bezierCurveTo(7, 15, 11, 12, 16, 14);
+                            ctx.bezierCurveTo(18, 16, 17, 22, 12, 23);
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+
+                            // Round head + spiky messy feathers
+                            ctx.beginPath();
+                            ctx.moveTo(12.5, 8);
+                            ctx.lineTo(10, 2);
+                            ctx.lineTo(14.5, 5.5);
+                            ctx.lineTo(15, 0.5);
+                            ctx.lineTo(18, 5.2);
+                            ctx.lineTo(21, 1.5);
+                            ctx.lineTo(19.8, 6.5);
+                            ctx.bezierCurveTo(23, 7.5, 22.8, 14, 17, 14.8);
+                            ctx.bezierCurveTo(12.2, 15, 10, 11.5, 12.5, 8);
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+
+                            // Long pointed beak & tiny vertical eye dot
+                            ctx.beginPath();
+                            ctx.moveTo(21, 9.4);
+                            ctx.lineTo(29.5, 8.5);
+                            ctx.lineTo(21.5, 12.2);
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+
+                            ctx.fillStyle = '#151217';
+                            ctx.beginPath();
+                            ctx.ellipse(18.8, 9.2, 0.95, 1.45, 0, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            // Tiny red scarf accent
+                            ctx.strokeStyle = '#d62828';
+                            ctx.lineWidth = 2.0;
+                            ctx.beginPath();
+                            ctx.moveTo(11, 14);
+                            ctx.quadraticCurveTo(14.5, 15.8, 18, 14);
+                            ctx.stroke();
+
+                            ctx.restore();
+                            ctx.globalAlpha = 1;
+                        } else {
+                            ctx.beginPath();
+                            ctx.arc(item.sx, item.sy, radius, 0, Math.PI * 2);
+                            ctx.fillStyle = pt.mainColor;
+                            ctx.globalAlpha = Math.min(1, alpha * 1.15);
+                            ctx.fill();
+
+                            ctx.beginPath();
+                            ctx.arc(item.sx - radius * 0.3, item.sy - radius * 0.3, radius * 0.28, 0, Math.PI * 2);
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fill();
+                            ctx.globalAlpha = 1;
+                        }
+                    } else if (pt.type === 'bulb') {
+                        ctx.beginPath();
+                        ctx.arc(item.sx, item.sy, radius * 2.4, 0, Math.PI * 2);
+                        ctx.fillStyle = pt.color + ' ' + (0.26 * alpha) + ')';
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.arc(item.sx, item.sy, radius * 0.72, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(255, 250, 232, ' + Math.min(1, alpha * 1.25) + ')';
+                        ctx.fill();
+                    } else {
+                        if (pt.glow && alpha > 0.35) {
+                            ctx.beginPath();
+                            ctx.arc(item.sx, item.sy, radius * 1.9, 0, Math.PI * 2);
+                            ctx.fillStyle = pt.color + ' ' + (0.18 * alpha) + ')';
+                            ctx.fill();
+                        }
+                        ctx.beginPath();
+                        ctx.arc(item.sx, item.sy, radius, 0, Math.PI * 2);
+                        ctx.fillStyle = pt.color + ' ' + alpha + ')';
+                        ctx.fill();
+                    }
+                }
+
+                // 3. Radiant Bethlehem Star at tree apex
+                const starScale = (fov / 560) * currentScale;
+                const starX = currentCenterX;
+                const starY = currentBaseY - (H_MODEL + 6) * starScale;
+                const starVis = Math.max(displayBuild > 0.12 ? 0.22 : 0, (displayBuild - 0.62) / 0.34);
+                drawStarTopper(starX, starY, starScale, Math.min(1, starVis) * coverDim);
+
+                // Subtle canvas "MERRY CHRISTMAS" text below tree on mobile/cover
+                if (!isDesktopLayout && displayBuild > 0.74) {
+                    const txtAlpha = Math.min(0.84, ((displayBuild - 0.74) / 0.22) * 0.84) * coverDim;
+                    ctx.save();
+                    ctx.textAlign = 'center';
+                    ctx.font = '500 ' + Math.max(10, 12.5 * currentScale) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+                    ctx.fillStyle = 'rgba(255, 236, 179, ' + txtAlpha + ')';
+                    ctx.fillText('M E R R Y   C H R I S T M A S', currentCenterX, currentBaseY + 34 * currentScale);
+                    ctx.restore();
+                }
+
+                // 4. Twin swirling sparks converging toward tree center
+                if (twinSparks) {
+                    twinSparks.t++;
+                    const u = Math.min(1, twinSparks.t / twinSparks.duration);
+                    const ease = u * u * (3 - 2 * u);
+                    const swirlR = (1 - ease) * Math.min(width, height) * 0.42;
+                    const theta = u * Math.PI * 2.8;
+
+                    const ax = twinSparks.targetX + Math.cos(theta) * swirlR;
+                    const ay = twinSparks.targetY + Math.sin(theta) * swirlR * 0.65;
+                    const bx = twinSparks.targetX - Math.cos(theta) * swirlR;
+                    const by = twinSparks.targetY - Math.sin(theta) * swirlR * 0.65;
+
+                    twinSparks.trailA.push({ x: ax, y: ay });
+                    twinSparks.trailB.push({ x: bx, y: by });
+                    if (twinSparks.trailA.length > 22) twinSparks.trailA.shift();
+                    if (twinSparks.trailB.length > 22) twinSparks.trailB.shift();
+
+                    for (let i = 0; i < twinSparks.trailA.length; i++) {
+                        const f = i / twinSparks.trailA.length;
+                        ctx.beginPath();
+                        ctx.arc(twinSparks.trailA[i].x, twinSparks.trailA[i].y, 2 + f * 4.5, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(255, 198, 72, ' + (f * 0.88) + ')';
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.arc(twinSparks.trailB[i].x, twinSparks.trailB[i].y, 2 + f * 4.5, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(232, 46, 130, ' + (f * 0.84) + ')';
+                        ctx.fill();
+                    }
+
+                    if (u >= 1 && !twinSparks.burstDone) {
+                        twinSparks.burstDone = true;
+                        spawnSparkBurst(twinSparks.targetX, twinSparks.targetY, 64, [
+                            'rgba(255, 228, 143,',
+                            'rgba(255, 120, 74,',
+                            'rgba(236, 72, 153,',
+                            'rgba(255, 255, 255,'
+                        ]);
+                        spawnLuminousFlowerBloom(twinSparks.targetX, twinSparks.targetY);
+                        twinSparks = null;
+                    }
+                }
+
+                // 5. Render transient luminous flower bloom burning back down into embers
+                for (let i = flowerParticles.length - 1; i >= 0; i--) {
+                    const fp = flowerParticles[i];
+                    fp.age++;
+                    let alpha = 1;
+
+                    if (fp.age < fp.bloomEnd) {
+                        const f = fp.age / fp.bloomEnd;
+                        const easeOut = 1 - Math.pow(1 - f, 3);
+                        fp.x = fp.cx + fp.tx * easeOut;
+                        fp.y = fp.cy + fp.ty * easeOut;
+                        alpha = Math.min(1, f * 1.4);
+                    } else if (fp.age < fp.bloomEnd + 55) {
+                        // Brief shimmering bloom hold
+                        fp.x = fp.cx + fp.tx + Math.sin(pulseTime * 2.5 + fp.phase) * 1.6;
+                        fp.y = fp.cy + fp.ty + Math.cos(pulseTime * 2.0 + fp.phase) * 1.6;
+                        alpha = 0.85 + 0.15 * Math.sin(pulseTime * 5 + fp.phase);
+                    } else {
+                        // Burn gracefully back into swirling rising sparks
+                        fp.x += fp.vx + Math.sin(pulseTime * 3 + fp.phase) * 0.4;
+                        fp.y += fp.vy;
+                        const burnSpan = fp.burnEnd - (fp.bloomEnd + 55);
+                        alpha = Math.max(0, 1 - (fp.age - (fp.bloomEnd + 55)) / Math.max(1, burnSpan));
+                    }
+
+                    if (fp.age >= fp.burnEnd || alpha <= 0.01) {
+                        flowerParticles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(fp.x, fp.y, fp.r, 0, Math.PI * 2);
+                    ctx.fillStyle = fp.color + ' ' + alpha + ')';
+                    ctx.fill();
+                }
+
+                // 6. Render burst sparkles (from collision, paragraph reveal, or taps)
+                for (let i = burstSparks.length - 1; i >= 0; i--) {
+                    const s = burstSparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vy += 0.04;
+                    s.alpha -= s.decay;
+                    if (s.alpha <= 0) {
+                        burstSparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color + ' ' + s.alpha + ')';
+                    ctx.fill();
+                }
+
+                // 7. Floating ambient snow & warm embers
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.phase) * 0.16;
+                    p.phase += p.twinkleSpeed;
+
+                    if (p.y > height + 10) {
+                        p.y = -10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x > width + 10) p.x = -10;
+                    if (p.x < -10) p.x = width + 10;
+
+                    const dynamicOpacity = p.opacity * (0.45 + 0.55 * Math.sin(p.phase));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + ' ' + dynamicOpacity + ')';
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(animateSnow);
+            }
+
+            window.addEventListener('resize', function () {
+                resizeCanvas();
+                createParticles();
+            });
+
+            /* =========================================================
+               2. Opening Envelope Transition, Tree Sync & Scroll Reveal
+               ========================================================= */
+            const coverScreen = document.getElementById('coverScreen');
+            const openLetterBtn = document.getElementById('openLetterBtn');
+            const letterWrapper = document.getElementById('letterWrapper');
+            const treeModeBtn = document.getElementById('treeModeBtn');
+            const treeModeLabel = document.getElementById('treeModeLabel');
+            const treeStageHud = document.getElementById('treeStageHud');
+            const codePanel = document.getElementById('codePanel');
+            const replaySparksBtn = document.getElementById('replaySparksBtn');
+            const paragraphs = document.querySelectorAll('.letter-paragraph');
+
+            function revealParagraphElement(el) {
+                if (el.classList.contains('revealed')) return;
+                el.classList.add('revealed');
+                revealedCount++;
+                const rect = el.getBoundingClientRect();
+                if (rect.top > 0 && rect.top < window.innerHeight) {
+                    spawnSparkBurst(
+                        rect.left + Math.min(rect.width * 0.5, 220),
+                        rect.top + 14,
+                        10,
+                        ['rgba(255, 228, 143,', 'rgba(255, 130, 82,']
+                    );
+                }
+            }
+
+            function checkVisibleParagraphs() {
+                const triggerY = window.innerHeight * 0.94;
+                paragraphs.forEach(function (p) {
+                    const rect = p.getBoundingClientRect();
+                    if (rect.top < triggerY) {
+                        revealParagraphElement(p);
+                    }
+                });
+            }
+
+            function setupParagraphReveal() {
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                revealParagraphElement(entry.target);
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        threshold: 0.06,
+                        rootMargin: '0px 0px -20px 0px'
+                    });
+
+                    paragraphs.forEach(function (p, idx) {
+                        p.style.transitionDelay = Math.min(idx * 0.04, 0.22) + 's';
+                        observer.observe(p);
+                    });
+                }
+
+                window.addEventListener('scroll', checkVisibleParagraphs, { passive: true });
+                setTimeout(checkVisibleParagraphs, 220);
+                setTimeout(checkVisibleParagraphs, 700);
+            }
+
+            if (treeModeBtn) {
+                treeModeBtn.addEventListener('click', function () {
+                    fullTreeMode = !fullTreeMode;
+                    if (fullTreeMode) {
+                        if (treeModeLabel) treeModeLabel.textContent = '• Seguir lectura';
+                        const target = getTargetTreeTransform();
+                        spawnSparkBurst(target.cx, target.by - H_MODEL * target.scale, 46, [
+                            'rgba(255, 240, 175,',
+                            'rgba(255, 180, 68,',
+                            'rgba(255, 255, 255,'
+                        ]);
+                    } else {
+                        if (treeModeLabel) treeModeLabel.textContent = '• Encender todo';
+                    }
+                });
+            }
+
+            if (replaySparksBtn) {
+                replaySparksBtn.addEventListener('click', function () {
+                    launchTwinSparks();
+                });
+            }
+
+            // Soft golden sparkle wherever Gretha taps outside buttons
+            document.addEventListener('click', function (e) {
+                if (!letterOpened) return;
+                if (e.target.closest('button')) return;
+                spawnSparkBurst(e.clientX, e.clientY, 12, [
+                    'rgba(255, 228, 143,',
+                    'rgba(255, 107, 74,',
+                    'rgba(236, 72, 153,'
+                ]);
+            });
+
+            if (openLetterBtn) {
+                openLetterBtn.addEventListener('click', function () {
+                    coverScreen.classList.add('opened');
+                    letterOpened = true;
+                    autoIntroProgress = 0.04;
+                    displayBuild = 0.04;
+                    revealedCount = 0;
+
+                    letterWrapper.classList.remove('hidden');
+                    if (treeModeBtn) {
+                        treeModeBtn.classList.remove('hidden');
+                        treeModeBtn.classList.add('flex');
+                    }
+
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            letterWrapper.classList.add('visible');
+                            if (codePanel) codePanel.classList.add('visible');
+                            if (treeStageHud) treeStageHud.classList.add('visible');
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                            launchTwinSparks();
+                            setupParagraphReveal();
+                        });
+                    });
+                });
+            }
+
+            /* =========================================================
+               3. Interactive "Me encantas" Golden Hearts Burst
+               ========================================================= */
+            const loveBtn = document.getElementById('loveBtn');
+            const finalLoveNote = document.getElementById('finalLoveNote');
+
+            function createFloatingHeart(originX, originY) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                const symbols = ['💛', '✨', '❤️', '💫', '🐾'];
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+                const offsetX = (Math.random() - 0.5) * 140;
+                const size = Math.random() * 14 + 16;
+                const duration = Math.random() * 1.4 + 1.8;
+
+                heart.style.left = (originX + offsetX) + 'px';
+                heart.style.top = originY + 'px';
+                heart.style.fontSize = size + 'px';
+                heart.style.animationDuration = duration + 's';
+
+                document.body.appendChild(heart);
+
+                setTimeout(function () {
+                    heart.remove();
+                }, duration * 1000);
+            }
+
+            if (loveBtn) {
+                loveBtn.addEventListener('click', function () {
+                    const rect = loveBtn.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top;
+
+                    for (let i = 0; i < 18; i++) {
+                        setTimeout(function () {
+                            createFloatingHeart(centerX, centerY);
+                        }, i * 65);
+                    }
+
+                    // Ignite full Christmas tree to 100% and bloom sparks in celebration
+                    fullTreeMode = true;
+                    if (treeModeLabel) treeModeLabel.textContent = '• Seguir lectura';
+                    const target = getTargetTreeTransform();
+                    spawnSparkBurst(target.cx, target.by - H_MODEL * target.scale, 65, [
+                        'rgba(255, 240, 175,',
+                        'rgba(255, 110, 90,',
+                        'rgba(236, 72, 153,',
+                        'rgba(255, 255, 255,'
+                    ]);
+                    spawnLuminousFlowerBloom(target.cx, target.by - H_MODEL * 0.48 * target.scale);
+
+                    if (finalLoveNote) finalLoveNote.classList.add('revealed');
+                });
+            }
+
+            /* =========================================================
+               4. Optional Gentle Christmas Chime (Web Audio API)
+                  Synthesized music-box melody — zero external audio URLs
+               ========================================================= */
+            const musicToggle = document.getElementById('musicToggle');
+            const musicLabel = document.getElementById('musicLabel');
+            let audioCtx = null;
+            let musicInterval = null;
+            let isMusicPlaying = false;
+            let noteIndex = 0;
+
+            // Soft music-box arrangement ("Silent Night"-inspired lullaby notes in Hz)
+            const melodyNotes = [
+                { freq: 392.00, dur: 0.9 }, // G4
+                { freq: 440.00, dur: 0.45 }, // A4
+                { freq: 392.00, dur: 0.65 }, // G4
+                { freq: 329.63, dur: 1.2 }, // E4
+                { freq: 392.00, dur: 0.9 }, // G4
+                { freq: 440.00, dur: 0.45 }, // A4
+                { freq: 392.00, dur: 0.65 }, // G4
+                { freq: 329.63, dur: 1.2 }, // E4
+                { freq: 587.33, dur: 1.0 }, // D5
+                { freq: 587.33, dur: 0.6 }, // D5
+                { freq: 493.88, dur: 1.3 }, // B4
+                { freq: 523.25, dur: 1.0 }, // C5
+                { freq: 523.25, dur: 0.6 }, // C5
+                { freq: 392.00, dur: 1.3 }, // G4
+                { freq: 440.00, dur: 0.9 }, // A4
+                { freq: 440.00, dur: 0.6 }, // A4
+                { freq: 523.25, dur: 0.85 }, // C5
+                { freq: 493.88, dur: 0.5 }, // B4
+                { freq: 440.00, dur: 0.7 }, // A4
+                { freq: 392.00, dur: 0.9 }, // G4
+                { freq: 440.00, dur: 0.5 }, // A4
+                { freq: 392.00, dur: 0.7 }, // G4
+                { freq: 329.63, dur: 1.4 }  // E4
+            ];
+
+            function playChimeNote(freq, duration) {
+                try {
+                    if (!audioCtx) return;
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator();
+                    const harmonic = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    harmonic.type = 'triangle';
+                    harmonic.frequency.setValueAtTime(freq * 2, now);
+
+                    const harmGain = audioCtx.createGain();
+                    harmGain.gain.setValueAtTime(0.015, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.8);
+
+                    osc.connect(gain);
+                    harmonic.connect(harmGain);
+                    harmGain.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    harmonic.start(now);
+                    osc.stop(now + duration + 0.85);
+                    harmonic.stop(now + duration + 0.85);
+                } catch (err) {
+                    // Fail silently if browser restricts audio playback
+                }
+            }
+
+            function scheduleNextNote() {
+                if (!isMusicPlaying) return;
+                const current = melodyNotes[noteIndex % melodyNotes.length];
+                playChimeNote(current.freq, current.dur);
+                noteIndex++;
+                musicInterval = setTimeout(scheduleNextNote, current.dur * 1000);
+            }
+
+            function toggleMusic() {
+                try {
+                    if (!audioCtx) {
+                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                        if (AudioContextClass) {
+                            audioCtx = new AudioContextClass();
+                        }
+                    }
+                    if (!audioCtx) return;
+
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    isMusicPlaying = !isMusicPlaying;
+                    if (isMusicPlaying) {
+                        musicToggle.classList.add('music-playing');
+                        if (musicLabel) musicLabel.textContent = 'Sonando';
+                        scheduleNextNote();
+                    } else {
+                        musicToggle.classList.remove('music-playing');
+                        if (musicLabel) musicLabel.textContent = 'Música';
+                        if (musicInterval) {
+                            clearTimeout(musicInterval);
+                            musicInterval = null;
+                        }
+                    }
+                } catch (err) {
+                    // Fail gracefully without blocking the letter experience
+                }
+            }
+
+            if (musicToggle) {
+                musicToggle.addEventListener('click', toggleMusic);
+            }
+
+            /* =========================================================
+               5. Safe Startup on Load
+               ========================================================= */
+            function startScene() {
+                try {
+                    resizeCanvas();
+                    createParticles();
+                    animateSnow();
+                } catch (err) {
+                    console.error('Error al iniciar la animación navideña:', err);
+                }
+            }
+
+            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+                startScene();
+            } else {
+                window.addEventListener('load', startScene);
+            }
+        })();
+    </script>
+</body>
+</html>
